@@ -1,0 +1,25 @@
+{
+  "name": "素宝食光 · 纯素宝宝成长膳食规划",
+  "short_name": "素宝食光",
+  "description": "纯素一家三口「一锅出」成长膳食规划师：按宝宝出生日期实时算月龄，结合四季时令、七彩能量、奶量与核心营养素追踪。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5EE",
+  "theme_color": "#F7F5EE",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

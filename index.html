@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F5EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="素宝食光" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>🌈 素宝食光 · 纯素一家三口宝宝成长膳食规划</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #F7F5EE;
+      padding-top: env(safe-area-inset-top);
+      color: #2E322F;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .warm-card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE5D9;
+      border-radius: 18px;
+      box-shadow: 0 2px 10px rgba(82, 72, 48, 0.04);
+    }
+    .soft-tile {
+      background-color: #F5F2E9;
+      border-radius: 12px;
+    }
+    .nutrient-pill {
+      background-color: #F5F2E9;
+      color: #5C615D;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .prep-pill {
+      background-color: #FFF8E1;
+      color: #B7791F;
+      border: 1px solid #F3D999;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .season-pill {
+      background-color: #EAF5EE;
+      color: #2F7D4E;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-pill {
+      background-color: #FFFFFF;
+      color: #4A504C;
+      border: 1px solid #E6E1D5;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+    .nav-pill[data-active="true"] {
+      background-color: #3B8E5B;
+      color: #FFFFFF;
+      border-color: #3B8E5B;
+      box-shadow: 0 2px 8px rgba(59, 142, 91, 0.25);
+    }
+    .swap-chip {
+      background-color: #F8F6F0;
+      color: #4A504C;
+      border: 1px solid #E3DDD0;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+    .swap-chip:hover {
+      background-color: #EAF5EE;
+      border-color: #3B8E5B;
+      color: #2F7D4E;
+    }
+    .meal-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .meal-card:hover {
+      box-shadow: 0 4px 14px rgba(82, 72, 48, 0.08);
+    }
+    .progress-track {
+      background-color: #EFECE3;
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.2s ease-out; }
+    .rainbow-ribbon {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #F28B82 0%, #F6AE68 18%, #F7D560 36%, #6BC48A 54%, #6BB5E8 72%, #9C8CE8 86%, #E892C4 100%);
+    }
+    .rainbow-orb:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10">
+
+  <!-- Soft Pastel Rainbow Top Ribbon -->
+  <div class="rainbow-ribbon"></div>
+
+  <div class="max-w-xl mx-auto px-3.5 pt-3.5 space-y-3.5">
+
+    <!-- Top Cute Header -->
+    <header class="space-y-2.5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h1 class="text-xl font-bold tracking-tight flex items-center gap-1.5" style="color:#262A27;">
+            <span>🌈</span>
+            <span>素宝食光</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full" style="background:linear-gradient(90deg,#FFF0EE,#FFF7E0,#EAF6EE,#EFEAFE); color:#5C615D;">七彩能量</span>
+          </h1>
+          <p id="headerSubtitle" class="text-xs mt-0.5" style="color:#787D79;"></p>
+        </div>
+        <button id="toggleSettingsBtn" type="button" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-white border border-[#E6E1D5] text-[#4A504C] hover:border-[#3B8E5B] cursor-pointer transition">
+          ⚙️ 设置
+        </button>
+      </div>
+
+      <!-- Collapsible Settings Panel (Birthday, Season, Pure Vegan) -->
+      <div id="settingsPanel" class="hidden warm-card p-3.5 space-y-2.5 fade-up">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <label class="flex items-center justify-between gap-2 px-3 py-2 soft-tile">
+            <span style="color:#6F7470;">🎂 宝宝生日</span>
+            <input id="birthDateInput" type="date" class="bg-transparent font-semibold text-[#2E322F] focus:outline-none cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 px-3 py-2 soft-tile">
+            <span style="color:#6F7470;">🍃 时令季节</span>
+            <select id="seasonSelect" class="bg-transparent font-semibold text-[#2E322F] focus:outline-none cursor-pointer">
+              <option value="winter">冬季（12–2月 · 当季）</option>
+              <option value="spring">春季（3–5月）</option>
+              <option value="summer">夏季（6–8月）</option>
+              <option value="autumn">秋季（9–11月）</option>
+            </select>
+          </label>
+        </div>
+        <div id="agePreviewText" class="text-xs px-3 py-2 rounded-xl bg-[#EAF5EE] text-[#2F7D4E]"></div>
+        <div class="flex items-center justify-between gap-2 px-3 py-2 soft-tile text-xs">
+          <span style="color:#5C615D;">🌿 净素无五辛模式（去除葱姜蒜）</span>
+          <button id="noAlliumBtn" type="button" class="px-3 py-1 rounded-full text-xs font-medium cursor-pointer transition"></button>
+        </div>
+      </div>
+
+      <!-- Rounded Pill Navigation Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="主导航">
+        <button class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-tab="today" data-active="true">
+          <span>📅</span><span>今日食谱</span>
+        </button>
+        <button class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-tab="week">
+          <span>📋</span><span>一周菜单</span>
+        </button>
+        <button class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-tab="shopping">
+          <span>🛒</span><span>买菜清单</span>
+        </button>
+        <button class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-tab="prep">
+          <span>🥣</span><span>备菜流程</span>
+        </button>
+        <button class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-tab="guide">
+          <span>📚</span><span>营养百科</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ===========================
+         TAB 1: TODAY'S MEALS (Reference Style!)
+         =========================== -->
+    <main id="tab-today" class="space-y-3 fade-up">
+
+      <!-- Date Switcher Card -->
+      <section class="warm-card p-3.5 space-y-2">
+        <div class="flex items-center gap-2">
+          <button id="prevDayBtn" type="button" class="w-8 h-8 rounded-xl bg-[#F8F6F0] border border-[#E5DFD2] text-[#5C615D] hover:border-[#3B8E5B] flex items-center justify-center cursor-pointer font-bold">‹</button>
+          <input id="datePicker" type="date" class="flex-1 text-sm font-semibold px-3 py-1.5 rounded-xl bg-[#F8F6F0] border border-[#E5DFD2] text-[#2E322F] focus:outline-none focus:border-[#3B8E5B] cursor-pointer" />
+          <button id="nextDayBtn" type="button" class="w-8 h-8 rounded-xl bg-[#F8F6F0] border border-[#E5DFD2] text-[#5C615D] hover:border-[#3B8E5B] flex items-center justify-center cursor-pointer font-bold">›</button>
+        </div>
+        <div id="dateSubLabel" class="text-xs flex flex-wrap items-center justify-between gap-2" style="color:#6F7470;"></div>
+      </section>
+
+      <!-- Collapsible Feeding Tips & Season Accordion -->
+      <section class="warm-card overflow-hidden">
+        <button id="tipsToggleBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left cursor-pointer hover:bg-[#FAF8F2] transition">
+          <span id="tipsToggleTitle" class="text-sm font-semibold flex items-center gap-1.5" style="color:#2E322F;"></span>
+          <span id="tipsArrow" class="text-xs" style="color:#8A8F8B;">展开 ▾</span>
+        </button>
+        <div id="tipsBody" class="hidden px-4 pb-4 pt-1 border-t border-[#F0ECE1] space-y-2.5 text-xs" style="color:#5C615D;"></div>
+      </section>
+
+      <!-- Milk Card (3 cute beige tiles!) -->
+      <section class="warm-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base">🍼</span>
+            <span class="text-sm font-bold" style="color:#2E322F;">今日奶量 <span id="milkTotalText">450</span>ml</span>
+            <span id="milkStatusPill" class="text-xs px-2 py-0.5 rounded-full font-medium"></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs hidden sm:inline" style="color:#8A8F8B;">幼儿/豆基配方奶</span>
+            <button id="milkMinusBtn" type="button" class="w-6 h-6 rounded-full bg-[#F5F2E9] border border-[#E5DFD2] text-[#4A504C] hover:border-[#3B8E5B] text-xs font-bold cursor-pointer">-</button>
+            <button id="milkPlusBtn" type="button" class="w-6 h-6 rounded-full bg-[#F5F2E9] border border-[#E5DFD2] text-[#4A504C] hover:border-[#3B8E5B] text-xs font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+        <div id="milkSlotsGrid" class="grid grid-cols-3 gap-2 text-center"></div>
+        <p id="milkBottomNote" class="text-xs leading-relaxed" style="color:#787D79;"></p>
+      </section>
+
+      <!-- Rainbow 7-Color Plant Energy Card -->
+      <section class="warm-card p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base">🌈</span>
+            <span class="text-sm font-bold" style="color:#2E322F;">今日七彩植物能量</span>
+          </div>
+          <span id="rainbowCountText" class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:linear-gradient(90deg,#FFF0EE,#FFF7E0,#EAF6EE,#EFEAFE); color:#4A504C;">已点亮 0 / 7 色</span>
+        </div>
+        <div class="progress-track">
+          <div id="rainbowBarFill" class="progress-bar" style="width:0%; background:linear-gradient(90deg,#F28B82,#F6AE68,#F5D45F,#64C284,#66B2E8,#9C8CE8,#E592C4);"></div>
+        </div>
+        <div id="rainbowOrbsGrid" class="grid grid-cols-7 gap-1.5"></div>
+        <div id="rainbowTipText" class="text-xs pt-0.5" style="color:#787D79;"></div>
+      </section>
+
+      <!-- 5 Meal Cards -->
+      <section id="todayMealsList" class="space-y-3"></section>
+
+      <!-- Today's Nutrition Estimate Card (right below meals!) -->
+      <section class="warm-card p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold flex items-center gap-1.5" style="color:#2E322F;">
+            <span>📊</span>
+            <span>今日营养估算（含奶与补剂）</span>
+          </h2>
+          <span id="nutrBadge" class="text-xs px-2.5 py-0.5 rounded-full font-medium"></span>
+        </div>
+        <div id="nutrientsProgressList" class="space-y-3"></div>
+        <div id="oilSaltFooterNote" class="pt-2.5 border-t border-[#F0ECE1] text-xs leading-relaxed" style="color:#787D79;"></div>
+      </section>
+
+      <!-- Today's Supplements Checklist Card (right below nutrition!) -->
+      <section class="warm-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold flex items-center gap-1.5" style="color:#2E322F;">
+            <span>💊</span>
+            <span>今日补充剂打卡</span>
+          </h2>
+          <span id="suppDayHint" class="text-xs" style="color:#8A8F8B;"></span>
+        </div>
+        <div id="supplementsList" class="space-y-2"></div>
+      </section>
+
+    </main>
+
+    <!-- ===========================
+         TAB 2: WEEK OVERVIEW
+         =========================== -->
+    <section id="tab-week" class="hidden space-y-3 fade-up">
+      <div class="warm-card p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold" style="color:#2E322F;">📋 本周七天一家三口纯素菜单</h2>
+          <p id="weekSeasonSub" class="text-xs mt-0.5" style="color:#787D79;"></p>
+        </div>
+        <button id="shuffleWeekBtn" type="button" class="text-xs px-3.5 py-1.5 rounded-full bg-[#3B8E5B] text-white font-medium cursor-pointer hover:bg-[#317A4D] transition">
+          🎲 重排当季一周
+        </button>
+      </div>
+      <div id="weekCardsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ===========================
+         TAB 3: SHOPPING LIST
+         =========================== -->
+    <section id="tab-shopping" class="hidden space-y-3 fade-up">
+      <div class="warm-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold" style="color:#2E322F;">🛒 一周买菜清单（一家三口）</h2>
+            <p id="shoppingStats" class="text-xs mt-0.5" style="color:#787D79;"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="copyShoppingBtn" type="button" class="text-xs px-3 py-1.5 rounded-full bg-[#3B8E5B] text-white font-medium cursor-pointer">一键复制</button>
+            <button id="clearCheckedBtn" type="button" class="text-xs px-3 py-1.5 rounded-full bg-[#F5F2E9] text-[#5C615D] cursor-pointer">重置</button>
+          </div>
+        </div>
+        <form id="addCustomItemForm" class="flex gap-2">
+          <input id="customItemInput" type="text" placeholder="补充要买的：如 豆基配方奶3段、亚麻籽油..." class="flex-1 text-xs px-3 py-2 rounded-xl bg-[#F8F6F0] border border-[#E5DFD2] text-[#2E322F] focus:outline-none focus:border-[#3B8E5B]" />
+          <button type="submit" class="text-xs px-3.5 py-2 rounded-xl bg-[#EAF5EE] text-[#2F7D4E] font-medium cursor-pointer">添加</button>
+        </form>
+      </div>
+      <div id="shoppingCategories" class="space-y-3"></div>
+    </section>
+
+    <!-- ===========================
+         TAB 4: PREP WORKFLOW
+         =========================== -->
+    <section id="tab-prep" class="hidden space-y-3 fade-up">
+      <div class="warm-card p-4 space-y-2.5">
+        <h2 class="text-sm font-bold" style="color:#2E322F;">🌙 今晚睡前 3 分钟准备（按明日菜单生成）</h2>
+        <div id="tomorrowPrepHints" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="warm-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold" style="color:#2E322F;">🧺 周末 45 分钟备菜战备库</h2>
+            <p class="text-xs mt-0.5" style="color:#787D79;">备好一次，工作日 15 分钟端出一家三口暖心饭</p>
+          </div>
+          <button id="resetPrepBtn" type="button" class="text-xs text-[#8A8F8B] hover:text-[#2E322F] cursor-pointer">重置</button>
+        </div>
+        <div id="weekendPrepList" class="space-y-2"></div>
+      </div>
+
+      <div class="warm-card p-4 space-y-3">
+        <h2 class="text-sm font-bold" style="color:#2E322F;">⏰ 工作日「一锅出」节奏时间轴</h2>
+        <div id="dailyRhythmList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         TAB 5: NUTRITION GUIDE
+         =========================== -->
+    <section id="tab-guide" class="hidden space-y-3 fade-up">
+      <div id="guideCards" class="space-y-3"></div>
+    </section>
+
+  </div>
+
+  <!-- Cozy Bottom Sheet / Modal for One-Pot Recipe Details -->
+  <div id="recipeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#FFFFFF] border border-[#EAE5D9] p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-[#F0ECE1] pb-3">
+        <div>
+          <div id="modalMeta" class="text-xs mb-1" style="color:#3B8E5B;"></div>
+          <h3 id="modalTitle" class="text-base font-bold" style="color:#2E322F;"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="px-3 py-1 rounded-full bg-[#F5F2E9] text-xs text-[#5C615D] hover:bg-[#EAE5D9] cursor-pointer">关闭</button>
+      </div>
+      <div id="modalBody" class="space-y-3.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Warm Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#2E322F] text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    // ===========================
+    // 1. AGE STAGE CONFIGURATIONS
+    // ===========================
+    const STAGES = {
+      '21m': {
+        shortLabel: '1岁9个月',
+        label: '1岁9个月（21月龄）',
+        phaseText: '1-2岁阶段',
+        texture: '软烂小块 / 手指条状（1–1.5cm），能锻炼咀嚼且防呛噎',
+        milkRange: [400, 500],
+        defaultMilk: 450,
+        oilRange: '10–15克',
+        saltRange: '0–1克',
+        milkNote: '建议每天 400–500ml 幼儿/豆基配方奶（分 2–3 次），勿超 600ml 以免影响正餐铁吸收。睡前奶后记得漱口/刷牙。',
+        oilSalt: '盐 < 1g/天（尽量食物原味）；植物油 10–15g/天（含亚麻籽油/核桃油 3–5ml 补 Omega-3）',
+        targets: {
+          protein: { target: 25, unit: 'g', name: '蛋白质', sub: '纯素建议≥25g（谷豆互补）' },
+          calcium: { target: 600, unit: 'mg', name: '钙', sub: '配方奶+北豆腐+黑芝麻+绿叶菜' },
+          iron: { target: 9, unit: 'mg', name: '铁', sub: '植物铁需搭配维C促吸收' },
+          zinc: { target: 4, unit: 'mg', name: '锌', sub: '南瓜子粉+腰果+鹰嘴豆' },
+          b12: { target: 0.9, unit: 'μg', name: '维生素 B12', sub: '纯素必查项（配方奶+补剂/酵母）' },
+          vitd: { target: 400, unit: 'IU', name: '维生素 D', sub: '每日滴剂+户外晒太阳' },
+          dha: { target: 100, unit: 'mg', name: 'Omega-3 / DHA', sub: '海藻油DHA+亚麻籽油/核桃油' },
+          iodine: { target: 90, unit: 'μg', name: '碘', sub: '配方奶+无盐海苔/裙带菜' }
+        }
+      },
+      '22m': {
+        shortLabel: '1岁10-11个月',
+        label: '1岁10-11个月（22-23月龄）',
+        phaseText: '1-2岁阶段',
+        texture: '小丁/条状软饭菜，重点鼓励宝宝用勺子自主进食',
+        milkRange: [400, 500],
+        defaultMilk: 450,
+        oilRange: '12–15克',
+        saltRange: '0–1.2克',
+        milkNote: '建议每天 400–500ml 配方奶，逐渐使用吸管杯或敞口杯喝奶。睡前奶后记得漱口/刷牙。',
+        oilSalt: '盐 < 1.2g/天；植物油 12–15g/天，保持蒸煮炖焖为主',
+        targets: {
+          protein: { target: 25, unit: 'g', name: '蛋白质', sub: '每日至少 2-3 份豆类/豆制品' },
+          calcium: { target: 600, unit: 'mg', name: '钙', sub: '配方奶+北豆腐+豆干+黑芝麻' },
+          iron: { target: 9, unit: 'mg', name: '铁', sub: '植物铁需搭配维C促吸收' },
+          zinc: { target: 4, unit: 'mg', name: '锌', sub: '磨碎南瓜子/坚果粉撒饭菜' },
+          b12: { target: 0.9, unit: 'μg', name: '维生素 B12', sub: '配方奶+强化酵母/滴剂' },
+          vitd: { target: 400, unit: 'IU', name: '维生素 D', sub: '每日 400-600 IU 滴剂' },
+          dha: { target: 100, unit: 'mg', name: 'Omega-3 / DHA', sub: '海藻油DHA+亚麻籽油' },
+          iodine: { target: 90, unit: 'μg', name: '碘', sub: '无盐海苔碎/海带汤' }
+        }
+      },
+      '24m': {
+        shortLabel: '2岁～2岁半',
+        label: '2岁～2岁半（24-30月龄）',
+        phaseText: '2-3岁幼儿期',
+        texture: '接近家庭常规软硬度，蔬菜可切小段，坚果仍需磨粉/酱',
+        milkRange: [350, 450],
+        defaultMilk: 400,
+        oilRange: '15克',
+        saltRange: '0–1.5克',
+        milkNote: '2岁后可继续喝配方奶，或搭配无糖「钙+B12强化豆奶」，总量 350–450ml。睡前奶后刷牙。',
+        oilSalt: '盐 < 1.5g/天；植物油 15g/天，坚持“先盛宝宝再给大人调味”',
+        targets: {
+          protein: { target: 27, unit: 'g', name: '蛋白质', sub: '纯素建议≥27g（豆腐/天贝/杂豆）' },
+          calcium: { target: 650, unit: 'mg', name: '钙', sub: '奶类+北豆腐+芝麻酱+深绿菜' },
+          iron: { target: 9, unit: 'mg', name: '铁', sub: '植物铁需搭配维C促吸收' },
+          zinc: { target: 4.5, unit: 'mg', name: '锌', sub: '每日 1 小勺综合坚果籽粉' },
+          b12: { target: 1.0, unit: 'μg', name: '维生素 B12', sub: '2岁后奶量略减，稳定补B12' },
+          vitd: { target: 400, unit: 'IU', name: '维生素 D', sub: '每日 400-600 IU' },
+          dha: { target: 100, unit: 'mg', name: 'Omega-3 / DHA', sub: '藻油DHA+核桃/亚麻籽油' },
+          iodine: { target: 90, unit: 'μg', name: '碘', sub: '微量加碘盐+海藻类' }
+        }
+      },
+      '30m': {
+        shortLabel: '2岁半～3岁',
+        label: '2岁半～3岁（30-36月龄）',
+        phaseText: '2-3岁幼儿期',
+        texture: '家庭清淡正餐形态，可邀请宝宝参与洗菜、拌饭等食育互动',
+        milkRange: [300, 400],
+        defaultMilk: 350,
+        oilRange: '15–20克',
+        saltRange: '0–2克',
+        milkNote: '建议每天 300–400ml 配方奶或强化钙/B12无糖豆奶，三餐成为绝对主力。',
+        oilSalt: '盐 < 2g/天；植物油 15–20g/天，控制糖分与精加工素肉',
+        targets: {
+          protein: { target: 30, unit: 'g', name: '蛋白质', sub: '纯素建议≥30g' },
+          calcium: { target: 700, unit: 'mg', name: '钙', sub: '深绿叶菜焯水炒+北豆腐+奶' },
+          iron: { target: 10, unit: 'mg', name: '铁', sub: '植物铁需搭配维C促吸收' },
+          zinc: { target: 4.5, unit: 'mg', name: '锌', sub: '菌菇+坚果酱+鹰嘴豆' },
+          b12: { target: 1.0, unit: 'μg', name: '维生素 B12', sub: '坚持补充并定期儿保监测' },
+          vitd: { target: 400, unit: 'IU', name: '维生素 D', sub: '每日 400-600 IU' },
+          dha: { target: 100, unit: 'mg', name: 'Omega-3 / DHA', sub: '藻油DHA+亚麻籽粉' },
+          iodine: { target: 90, unit: 'μg', name: '碘', sub: '海苔+裙带菜+加碘盐' }
+        }
+      }
+    };
+
+    const SEASONS = {
+      winter: {
+        name: '冬季时令（12–2月）',
+        short: '冬季',
+        theme: '温润暖胃 · 根茎白菜菌菇当家',
+        produce: '大白菜、娃娃菜、白萝卜、胡萝卜、冬菠菜、芥兰/小油菜、铁棍山药、红薯、土豆、鲜香菇、冻豆腐 + 甜橙、砂糖橘、猕猴桃、蒸苹果/雪梨',
+        tip: '冬季蔬菜多耐寒甘甜、性价比高；宝宝水果建议室温放置或微蒸温热再吃，正餐多用炖煲、热汤面、暖粥保护脾胃。'
+      },
+      spring: {
+        name: '春季时令（3–5月）',
+        short: '春季',
+        theme: '舒肝长高 · 嫩绿叶菜芽苗为主',
+        produce: '春菠菜、豌豆尖、芦笋/春笋嫩尖、油麦菜、小白菜、胡萝卜、鲜香菇、北豆腐 + 草莓、蓝莓、圣女果、桑葚',
+        tip: '春季是宝宝身高猛涨期！重点保证每日钙（北豆腐+黑芝麻+绿叶菜+配方奶）与维生素 D 补充，多带宝宝户外晒太阳。'
+      },
+      summer: {
+        name: '夏季时令（6–8月）',
+        short: '夏季',
+        theme: '清热补水 · 瓜果鲜豆清爽开胃',
+        produce: '丝瓜、冬瓜、西葫芦、嫩毛豆、甜玉米、熟番茄、彩椒、空心菜/苋菜 + 水蜜桃、西瓜、蓝莓、红心火龙果',
+        tip: '夏季出汗多、宝宝容易没胃口，多用番茄酸甜口、鲜毛豆、丝瓜冬瓜清汤开胃，及时补充白开水，豆制品现买现吃防变质。'
+      },
+      autumn: {
+        name: '秋季时令（9–11月）',
+        short: '秋季',
+        theme: '润肺健脾 · 瓜薯莲藕板栗丰收',
+        produce: '贝贝南瓜、铁棍山药、鲜莲藕、板栗、红薯、紫薯、西兰花、白菜、菌菇 + 秋月梨、葡萄、苹果、猕猴桃',
+        tip: '秋季气候干燥，多吃山药、莲藕、南瓜、梨和黑芝麻等润燥食材，搭配杂豆和坚果粉为秋冬打好体质基础。'
+      }
+    };
+
+    // ===========================
+    // 2. 100% VEGAN SEASONAL RECIPES
+    // ===========================
+    const RECIPES = {
+      breakfast: [
+        {
+          id: 'b9', name: '红薯小米黑芝麻暖粥 + 软蒸山药条', time: '18分钟', needPrep: true,
+          tags: ['冬季暖胃', '高钙润肠'],
+          prepAhead: '电饭煲前一晚预约红薯小米粥，早上蒸屉顺手热山药条',
+          babySafety: '山药和红薯蒸煮至入口即化，冬天吃暖呼呼不凉胃',
+          babyPortion: '红薯小米稠粥 1 小碗 + 纯黑芝麻酱 1 小勺 + 软山药 3 小条',
+          adultPortion: '红薯小米粥 2 大碗 + 蒸山药 + 素小菜',
+          ingredients: [
+            { name: '红薯/蜜薯', cat: '新鲜蔬菜', qty: '200g' },
+            { name: '小米', cat: '主食与杂粮', qty: '80g' },
+            { name: '铁棍山药', cat: '新鲜蔬菜', qty: '150g' },
+            { name: '无糖纯黑芝麻酱', cat: '纯素常备营养调料', qty: '2勺' }
+          ],
+          steps: [
+            '小米淘洗，红薯去皮切小丁同煮成绵软稠粥；山药去皮切条上屉同蒸 15 分钟。',
+            '【宝宝先盛出】盛出宝宝份红薯小米粥，拌入 1 小勺纯黑芝麻酱、3g 核桃粉与 2 滴亚麻籽油，配软山药条。',
+            '【大人再调味】爸妈份配烤坚果或清爽素菜享用。'
+          ],
+          nutrients: { protein: 4.8, calcium: 115, iron: 1.9, zinc: 0.9, b12: 0, dha: 15, iodine: 5 }
+        },
+        {
+          id: 'b1', name: '黑芝麻核桃燕麦厚粥 + 蒸南瓜条', time: '15分钟', needPrep: false,
+          tags: ['高钙', '健脑Omega-3'],
+          prepAhead: '前一晚可预约电饭煲煮燕麦小米底，早上直接拌入黑芝麻酱',
+          babySafety: '核桃务必磨成细粉或打成酱，不可给整粒；南瓜蒸至筷子轻松戳透',
+          babyPortion: '燕麦小米稠粥 1 小碗（约 120g）+ 纯黑芝麻酱 1 小勺 + 核桃粉 3g + 蒸南瓜 3 小条',
+          adultPortion: '燕麦粥 2 大碗 + 蒸南瓜 1 盘 + 坚果碎或自制素小菜',
+          ingredients: [
+            { name: '燕麦片', cat: '主食与杂粮', qty: '100g' },
+            { name: '小米', cat: '主食与杂粮', qty: '50g' },
+            { name: '贝贝南瓜', cat: '新鲜蔬菜', qty: '300g' },
+            { name: '无糖纯黑芝麻酱', cat: '纯素常备营养调料', qty: '2勺' },
+            { name: '核桃仁（磨粉）', cat: '坚果种子与干货', qty: '20g' }
+          ],
+          steps: [
+            '南瓜切条放蒸屉，燕麦与小米加水入锅（比例约 1:8），电饭煲或小锅上蒸下煮 15 分钟。',
+            '【宝宝先盛出】盛出宝宝份稠粥，拌入 1 小勺纯黑芝麻酱、3g 核桃粉，滴 2 滴亚麻籽油，搭配 3 条温热软南瓜。',
+            '【大人再调味】爸妈份可按喜好加少许枸杞、烤核桃碎或咸菜配粥。'
+          ],
+          nutrients: { protein: 4.5, calcium: 110, iron: 1.8, zinc: 0.9, b12: 0, dha: 15, iodine: 5 }
+        },
+        {
+          id: 'b10', name: '菠菜嫩豆腐小煎饼 + 藜麦米糊', time: '18分钟', needPrep: false,
+          tags: ['补钙补铁', '手指食物'],
+          prepAhead: '冬/春菠菜嫩叶焯水 40 秒去草酸后切极细末',
+          babySafety: '焯水后的菠菜不涩口且不阻碍钙吸收，煎成翠绿软饼宝宝超爱抓着吃',
+          babyPortion: '菠菜豆腐软饼 2 小块 + 温热藜麦米糊 100ml',
+          adultPortion: '香煎菠菜豆腐饼 6 块 + 藜麦米糊 2 碗',
+          ingredients: [
+            { name: '新鲜菠菜', cat: '新鲜蔬菜', qty: '120g' },
+            { name: '卤水北豆腐', cat: '豆制品与植物蛋白', qty: '200g' },
+            { name: '中筋面粉', cat: '主食与杂粮', qty: '50g' },
+            { name: '三色藜麦+大米', cat: '主食与杂粮', qty: '60g' }
+          ],
+          steps: [
+            '藜麦大米放破壁机选“米糊”模式自动打熟。',
+            '菠菜焯水挤干切细末，与压碎北豆腐、面粉、1 小勺营养酵母拌匀。',
+            '【宝宝先盛出】平底锅少油先煎 2 个原味小软饼给宝宝；【大人再调味】剩余面糊加盐、五香粉{allium:、葱花}煎至两面金黄。'
+          ],
+          nutrients: { protein: 8.2, calcium: 165, iron: 2.5, zinc: 1.0, b12: 0.4, dha: 10, iodine: 5 }
+        },
+        {
+          id: 'b4', name: '山药红枣发糕 + 温热海苔碎豆腐汤', time: '15分钟', needPrep: true,
+          tags: ['健脾易消化', '补钙补碘'],
+          prepAhead: '山药发糕可周末蒸好冷冻，早上复蒸 8 分钟即食',
+          babySafety: '选无盐原味宝宝海苔，撕成极小碎末泡软再喝',
+          babyPortion: '山药软发糕 1 小块（约 60g）+ 嫩豆腐海苔汤 1 小碗',
+          adultPortion: '山药发糕 3 块 + 紫菜豆腐汤 2 大碗（加香油胡椒粉）',
+          ingredients: [
+            { name: '铁棍山药', cat: '新鲜蔬菜', qty: '150g' },
+            { name: '低筋/中筋面粉', cat: '主食与杂粮', qty: '120g' },
+            { name: '内酯/嫩豆腐', cat: '豆制品与植物蛋白', qty: '200g' },
+            { name: '无盐海苔/头水紫菜', cat: '坚果种子与干货', qty: '10g' }
+          ],
+          steps: [
+            '复蒸提前做好的山药发糕 8 分钟（现做：山药蒸熟压泥+面粉+酵母+温水发酵30分后蒸20分）。',
+            '同时煮汤：锅中水开后下嫩豆腐小丁、撕碎的紫菜/无盐海苔煮 3 分钟。',
+            '【宝宝先盛出】先盛出一小碗原味汤，滴 2 滴核桃油。',
+            '【大人再调味】大人锅中加少许盐、白胡椒粉、香油{allium:和葱花}出锅。'
+          ],
+          nutrients: { protein: 5.5, calcium: 95, iron: 1.4, zinc: 0.7, b12: 0, dha: 10, iodine: 28 }
+        },
+        {
+          id: 'b5', name: '番茄香菇素臊子细面（一锅出）', time: '15分钟', needPrep: false,
+          tags: ['铁+维C搭档', '开胃汤面'],
+          prepAhead: '鲜香菇提前洗净，可在阳光下晒 15 分钟提升维D含量',
+          babySafety: '宝宝面条剪成 3-4cm 短段，方便用勺子或叉子吃',
+          babyPortion: '宝宝细面 1 小碗（干重 30g）+ 番茄香菇豆腐末卤 2 勺',
+          adultPortion: '番茄香菇素臊子面 2 大碗（加生抽、陈醋、油泼辣子）',
+          ingredients: [
+            { name: '婴儿低钠细面/挂面', cat: '主食与杂粮', qty: '200g' },
+            { name: '熟透大番茄', cat: '新鲜蔬菜', qty: '2个' },
+            { name: '鲜香菇', cat: '新鲜蔬菜', qty: '6朵' },
+            { name: '卤水北豆腐', cat: '豆制品与植物蛋白', qty: '150g' },
+            { name: '小白菜/油菜', cat: '新鲜蔬菜', qty: '1小把' }
+          ],
+          steps: [
+            '番茄去皮切碎丁，香菇切极细丁，北豆腐压碎成“素肉末”。',
+            '锅中放少量植物油，炒香香菇丁与豆腐末，倒入番茄丁翻炒出浓汁，加清水煮开成鲜美汤底。',
+            '【宝宝先盛出】分出 1 小碗浓汤下宝宝无盐细面和切碎的青菜叶，煮软烂后撒少许营养酵母、滴亚麻籽油。',
+            '【大人再调味】大锅加盐、生抽、素蚝油{allium:、葱蒜末}，下大人面条和青菜煮熟。'
+          ],
+          nutrients: { protein: 7.2, calcium: 115, iron: 2.0, zinc: 0.9, b12: 0.35, dha: 12, iodine: 6 }
+        },
+        {
+          id: 'b7', name: '藜麦红薯玉米碴粥 + 烫软白豆干丁', time: '20分钟', needPrep: true,
+          tags: ['全蛋白谷物', '高钙豆干'],
+          prepAhead: '三色藜麦提前浸泡 20 分钟去皂苷，口感更软糯',
+          babySafety: '宝宝份豆干切极细小丁，用清水烫煮软烂再吃',
+          babyPortion: '藜麦红薯粥 1 小碗 + 烫软白豆干细丁 25g + 黑芝麻粉 1 小勺',
+          adultPortion: '藜麦红薯粥 2 大碗 + 凉拌五香豆干丝 1 盘',
+          ingredients: [
+            { name: '三色藜麦', cat: '主食与杂粮', qty: '50g' },
+            { name: '细玉米碴', cat: '主食与杂粮', qty: '50g' },
+            { name: '红薯', cat: '新鲜蔬菜', qty: '150g' },
+            { name: '原味白豆干（高钙）', cat: '豆制品与植物蛋白', qty: '150g' },
+            { name: '纯黑芝麻粉', cat: '坚果种子与干货', qty: '15g' }
+          ],
+          steps: [
+            '泡好的藜麦、玉米碴和去皮红薯小丁同入锅，加水熬煮 20 分钟至浓稠软糯。',
+            '白豆干切细丁/丝，沸水焯烫 3 分钟去豆腥且更软嫩。',
+            '【宝宝先盛出】取 25g 烫软豆干细丁直接拌入宝宝粥，撒黑芝麻粉与 2 滴核桃油。',
+            '【大人再调味】剩余豆干丝加生抽、香醋、香油{allium:、蒜末香菜}拌匀配粥。'
+          ],
+          nutrients: { protein: 7.8, calcium: 165, iron: 2.2, zinc: 1.1, b12: 0, dha: 12, iodine: 5 }
+        },
+        {
+          id: 'b3', name: '牛油果鹰嘴豆泥全麦软吐司 + 温豆浆', time: '10分钟', needPrep: true,
+          tags: ['高能量密度', '补锌快手'],
+          prepAhead: '使用周末冷冻好的熟鹰嘴豆泥，早上解冻 2 分钟即可',
+          babySafety: '吐司去硬边切条，抹上厚厚一层顺滑豆泥牛油果酱，防止干噎',
+          babyPortion: '全麦吐司 1 片（去边切条）+ 鹰嘴豆牛油果抹酱 2 勺 + 南瓜子粉 3g',
+          adultPortion: '全麦吐司 4 片 + 鹰嘴豆牛油果厚抹酱 + 黑胡椒/番茄片',
+          ingredients: [
+            { name: '全麦软吐司（低糖低钠）', cat: '主食与杂粮', qty: '5片' },
+            { name: '熟鹰嘴豆', cat: '豆制品与植物蛋白', qty: '120g' },
+            { name: '熟牛油果', cat: '应季水果', qty: '1个' },
+            { name: '熟南瓜子粉', cat: '坚果种子与干货', qty: '15g' }
+          ],
+          steps: [
+            '牛油果挖肉，与熟鹰嘴豆、少许温水、几滴柠檬汁一起压成极细腻的顺滑泥。',
+            '【宝宝先盛出】盛出宝宝份抹酱，拌入 3g 熟南瓜子粉和少许营养酵母，均匀涂在去边软吐司条上。',
+            '【大人再调味】剩余抹酱加海盐、黑胡椒碎、少许橄榄油，夹入番茄片做成丰盛三明治。'
+          ],
+          nutrients: { protein: 6.2, calcium: 65, iron: 1.9, zinc: 1.2, b12: 0.35, dha: 18, iodine: 5 }
+        },
+        {
+          id: 'b2', name: '香煎毛豆北豆腐小饼 + 小米红枣糊', time: '20分钟', needPrep: true,
+          tags: ['优质完全蛋白', '高钙手指食物'],
+          prepAhead: '毛豆仁提前一晚放冷藏室解冻',
+          babySafety: '小饼煎至表面微黄但内部柔软，切成条状方便宝宝抓握',
+          babyPortion: '毛豆豆腐软饼 2 小块（约 70g）+ 小米糊 80ml',
+          adultPortion: '香煎豆腐饼 6 块（配生抽醋汁）+ 小米红枣糊 2 碗',
+          ingredients: [
+            { name: '卤水/石膏北豆腐', cat: '豆制品与植物蛋白', qty: '250g' },
+            { name: '毛豆仁', cat: '豆制品与植物蛋白', qty: '80g' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '半根' },
+            { name: '中筋面粉', cat: '主食与杂粮', qty: '40g' },
+            { name: '小米', cat: '主食与杂粮', qty: '60g' }
+          ],
+          steps: [
+            '小米和去核红枣放破壁机选“米糊”模式自动打熟。',
+            '毛豆仁焯水 3 分钟切碎，胡萝卜擦细丝切碎，与捏碎的北豆腐、面粉、1 小勺营养酵母混合成团。',
+            '【宝宝先盛出】平底锅微刷油先煎 2 个小圆饼焖熟盛给宝宝；【大人再调味】剩余糊加盐、五香粉{allium:、葱花}煎香。'
+          ],
+          nutrients: { protein: 8.5, calcium: 155, iron: 2.1, zinc: 1.0, b12: 0.4, dha: 10, iodine: 5 }
+        },
+        {
+          id: 'b6', name: '紫薯芋泥豆乳小煎饼 + 蒸西兰花', time: '18分钟', needPrep: true,
+          tags: ['花青素', '无糖香甜'],
+          prepAhead: '紫薯可前一晚蒸好放冷藏',
+          babySafety: '西兰花切极小朵蒸软，让宝宝手抓当“小树”吃',
+          babyPortion: '紫薯豆乳小饼 2 个 + 软西兰花 3 小朵',
+          adultPortion: '紫薯豆乳饼 6 个 + 凉拌西兰花',
+          ingredients: [
+            { name: '紫薯', cat: '新鲜蔬菜', qty: '200g' },
+            { name: '中筋面粉', cat: '主食与杂粮', qty: '80g' },
+            { name: '无糖豆浆', cat: '豆制品与植物蛋白', qty: '120ml' },
+            { name: '西兰花', cat: '新鲜蔬菜', qty: '1小颗' }
+          ],
+          steps: [
+            '紫薯蒸熟压泥，加入面粉、无糖豆浆和白芝麻粉调成浓稠酸奶状面糊。',
+            '不粘锅微刷油，小火煎成软饼；蒸锅把西兰花小朵蒸 6 分钟至软烂。',
+            '【宝宝先盛出】紫薯小饼+蒸软西兰花直接上桌；【大人再调味】西兰花浇生抽香油汁。'
+          ],
+          nutrients: { protein: 5.0, calcium: 105, iron: 1.6, zinc: 0.8, b12: 0, dha: 8, iodine: 4 }
+        },
+        {
+          id: 'b8', name: '香蕉燕麦奇亚籽松饼 + 温热蓝莓酱', time: '15分钟', needPrep: false,
+          tags: ['无蛋松饼', 'Omega-3'],
+          prepAhead: '奇亚籽提前 10 分钟用温水泡成凝胶',
+          babySafety: '蓝莓压破加热成温热果酱，防整颗呛噎',
+          babyPortion: '香蕉松饼 2 小片 + 压碎温蓝莓 6-8 颗',
+          adultPortion: '香蕉松饼 6 片 + 花生酱 + 蓝莓',
+          ingredients: [
+            { name: '熟透香蕉', cat: '应季水果', qty: '2根' },
+            { name: '奇亚籽', cat: '坚果种子与干货', qty: '15g' },
+            { name: '燕麦粉/即食燕麦', cat: '主食与杂粮', qty: '100g' },
+            { name: '新鲜蓝莓', cat: '应季水果', qty: '60g' }
+          ],
+          steps: [
+            '奇亚籽加 45ml 温水静置 10 分钟成凝胶状；香蕉压成细腻泥，加燕麦粉拌匀。',
+            '不粘锅小火煎成手掌大小松饼；蓝莓加一勺水小火压破煮 2 分钟成无糖果酱。',
+            '【宝宝先盛出】松饼切条沾温蓝莓果酱；【大人再调味】淋坚果酱或枫糖浆。'
+          ],
+          nutrients: { protein: 4.8, calcium: 75, iron: 1.5, zinc: 0.9, b12: 0, dha: 35, iodine: 4 }
+        }
+      ],
+      lunch: [
+        {
+          id: 'l9', name: '白萝卜海带炖北豆腐煲 + 胚芽软米饭', time: '25分钟', needPrep: false,
+          tags: ['冬季王牌', '补钙补碘'],
+          prepAhead: '冬白萝卜水灵甘甜，切 1cm 薄小块更易炖透',
+          babySafety: '白萝卜炖至完全透明软烂，海带剪极细碎，豆腐块方便宝宝用勺舀',
+          babyPortion: '萝卜海带炖豆腐 100g + 胚芽软饭 75g + 亚麻籽油 3ml',
+          adultPortion: '萝卜海带炖豆腐大煲 + 米饭 2 碗（加胡椒粉香菜）',
+          ingredients: [
+            { name: '冬白萝卜', cat: '新鲜蔬菜', qty: '350g' },
+            { name: '卤水北豆腐', cat: '豆制品与植物蛋白', qty: '300g' },
+            { name: '鲜海带/裙带菜', cat: '坚果种子与干货', qty: '80g' },
+            { name: '鲜香菇', cat: '新鲜蔬菜', qty: '5朵' },
+            { name: '胚芽米/大米', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '电饭煲蒸好软米饭；白萝卜去皮切小块，北豆腐切块焯水，香菇切片。',
+            '锅中少油煸香香菇，倒入白萝卜翻炒 2 分钟，加足量热水、北豆腐和海带中小火炖 15 分钟至汤浓萝卜烂。',
+            '【宝宝先盛出】盛出宝宝份，把海带剪细，滴 3ml 亚麻籽油、撒少许营养酵母。',
+            '【大人再调味】大锅加盐、白胡椒粉、少许生抽{allium:、姜丝葱花}煮 1 分钟出锅。'
+          ],
+          nutrients: { protein: 10.2, calcium: 215, iron: 2.5, zinc: 1.1, b12: 0.35, dha: 22, iodine: 42 }
+        },
+        {
+          id: 'l5', name: '黑木耳白菜炖冻豆腐 + 南瓜藜麦饭', time: '25分钟', needPrep: true,
+          tags: ['补铁高钙', '冬日暖汤'],
+          prepAhead: '干黑木耳提前温水泡发 30 分钟（切勿隔夜久泡！）',
+          babySafety: '黑木耳务必切极细碎末，便于 1-2 岁宝宝消化吸收',
+          babyPortion: '炖冻豆腐白菜木耳碎 100g + 南瓜藜麦软饭 80g',
+          adultPortion: '白菜木耳炖冻豆腐一大锅 + 杂粮饭 2 碗',
+          ingredients: [
+            { name: '冻豆腐（北豆腐冷冻）', cat: '豆制品与植物蛋白', qty: '250g' },
+            { name: '大白菜/娃娃菜', cat: '新鲜蔬菜', qty: '300g' },
+            { name: '干黑木耳（现泡）', cat: '坚果种子与干货', qty: '15g' },
+            { name: '三色藜麦+大米', cat: '主食与杂粮', qty: '180g' },
+            { name: '南瓜', cat: '新鲜蔬菜', qty: '100g' }
+          ],
+          steps: [
+            '南瓜丁与藜麦大米同蒸成金黄软饭。',
+            '泡发洗净的木耳切碎，白菜切小片，冻豆腐切小块。锅中少油煸软白菜，加冻豆腐、木耳和温水炖 12 分钟至汤色乳白。',
+            '【宝宝先盛出】盛出宝宝份，把木耳和白菜叶剪得更细碎，淋 2 滴亚麻籽油。',
+            '【大人再调味】大锅加盐、白胡椒粉、生抽{allium:和葱花}出锅。'
+          ],
+          nutrients: { protein: 9.5, calcium: 185, iron: 3.4, zinc: 1.1, b12: 0, dha: 20, iodine: 5 }
+        },
+        {
+          id: 'l1', name: '红扁豆番茄炖时蔬 + 软杂粮米饭', time: '25分钟', needPrep: false,
+          tags: ['补铁王牌', '铁+维C黄金搭'],
+          prepAhead: '红扁豆极易煮烂，无需隔夜泡，淘洗即可下锅',
+          babySafety: '炖煮至红扁豆起沙、胡萝卜土豆软绵，拌软米饭极好吞咽',
+          babyPortion: '红扁豆番茄浓汁蔬菜 100g + 软米饭 70g + 亚麻籽油 3ml',
+          adultPortion: '红扁豆番茄炖菜 2 份 + 米饭 2 碗（加咖喱粉/黑胡椒）',
+          ingredients: [
+            { name: '红扁豆', cat: '豆制品与植物蛋白', qty: '100g' },
+            { name: '熟番茄', cat: '新鲜蔬菜', qty: '2个' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '1根' },
+            { name: '土豆', cat: '新鲜蔬菜', qty: '1个' },
+            { name: '大米+胚芽米', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '电饭煲先蒸软饭（米水比 1:1.4，宝宝吃更软）。',
+            '胡萝卜、土豆切 1cm 小丁，番茄去皮切碎。热锅少油炒软番茄出沙，倒入红扁豆、胡萝卜土豆丁和足量清水，中小火炖 18 分钟至红扁豆绵软起沙。',
+            '【宝宝先盛出】盛出宝宝份，撒半小勺营养酵母，滴 3ml 亚麻籽油拌软饭。',
+            '【大人再调味】大锅加盐、少许咖喱粉或生抽黑胡椒{allium:、洋葱蒜末}煮 2 分钟出锅。'
+          ],
+          nutrients: { protein: 9.2, calcium: 75, iron: 3.6, zinc: 1.4, b12: 0.4, dha: 25, iodine: 5 }
+        },
+        {
+          id: 'l6', name: '菠菜核桃青酱拌面 + 软煮千张细丝', time: '18分钟', needPrep: false,
+          tags: ['叶酸+铁', '补钙千张'],
+          prepAhead: '千张（豆腐皮）含钙量极高，切极细丝更适合宝宝',
+          babySafety: '菠菜必须沸水焯 1 分钟去草酸，再打成翠绿青酱，不涩口且不影响钙吸收',
+          babyPortion: '翠绿青酱短面 90g + 软煮千张细丝 30g',
+          adultPortion: '菠菜青酱拌面 2 碗 + 凉拌千张丝',
+          ingredients: [
+            { name: '新鲜菠菜', cat: '新鲜蔬菜', qty: '150g' },
+            { name: '核桃仁', cat: '坚果种子与干货', qty: '30g' },
+            { name: '千张（干豆腐皮）', cat: '豆制品与植物蛋白', qty: '150g' },
+            { name: '面条', cat: '主食与杂粮', qty: '200g' }
+          ],
+          steps: [
+            '菠菜沸水焯 1 分钟过凉挤水，与熟核桃仁、营养酵母、亚麻籽油、少许温水打成翠绿顺滑青酱。',
+            '另起锅煮面条，同时放入切极细的千张丝同煮 5 分钟至软嫩。',
+            '【宝宝先盛出】捞出宝宝份短面和千张丝，拌入 2 勺原味菠菜核桃青酱。',
+            '【大人再调味】大人份加海盐、生抽、黑胡椒{allium:、蒜末}拌匀。'
+          ],
+          nutrients: { protein: 10.2, calcium: 195, iron: 3.1, zinc: 1.3, b12: 0.45, dha: 28, iodine: 5 }
+        },
+        {
+          id: 'l2', name: '西兰花腰果“奶油”意面 + 嫩煎豆腐条', time: '20分钟', needPrep: true,
+          tags: ['补锌补钙', '纯素白酱'],
+          prepAhead: '原味熟腰果提前温水泡 15 分钟更容易打细腻',
+          babySafety: '意面煮比包装说明多 2 分钟至软烂，选蝴蝶面/螺旋面方便宝宝抓',
+          babyPortion: '腰果酱软意面 90g + 嫩煎北豆腐 4 小条 + 软西兰花碎',
+          adultPortion: '腰果奶油意面 2 盘 + 黑椒香煎豆腐',
+          ingredients: [
+            { name: '全麦/儿童螺旋意面', cat: '主食与杂粮', qty: '180g' },
+            { name: '原味腰果', cat: '坚果种子与干货', qty: '50g' },
+            { name: '西兰花', cat: '新鲜蔬菜', qty: '1颗' },
+            { name: '卤水北豆腐', cat: '豆制品与植物蛋白', qty: '200g' }
+          ],
+          steps: [
+            '泡软的腰果 + 150ml 温水 + 10g 营养酵母用料理机打成顺滑的“纯素奶油白酱”。',
+            '沸水煮意面，最后 4 分钟放入西兰花小朵同煮；不粘锅少油煎北豆腐条至微黄。',
+            '【宝宝先盛出】取宝宝份软意面、切碎西兰花和 4 条豆腐，拌入 2 大勺原味腰果白酱。',
+            '【大人再调味】剩余意面与酱汁回锅加海盐、黑胡椒{allium:、蒜蓉}翻匀。'
+          ],
+          nutrients: { protein: 10.5, calcium: 175, iron: 2.4, zinc: 1.6, b12: 0.6, dha: 12, iodine: 5 }
+        },
+        {
+          id: 'l7', name: '海带胡萝卜炖大豆 + 软馒头/米饭', time: '30分钟', needPrep: true,
+          tags: ['补碘补钙', '优质豆蛋白'],
+          prepAhead: '黄豆或黑豆提前一晚浸泡，高压锅 15 分钟即可压得入口即化',
+          babySafety: '炖好的大豆务必用勺背压扁或压成粗泥，防止圆豆粒呛噎',
+          babyPortion: '海带胡萝卜软豆泥 90g + 软米饭/发面馒头 70g',
+          adultPortion: '海带黄豆炖胡萝卜 1 大碗 + 主食 2 份',
+          ingredients: [
+            { name: '干黄豆（或黑豆）', cat: '豆制品与植物蛋白', qty: '100g' },
+            { name: '鲜海带/裙带菜', cat: '坚果种子与干货', qty: '80g' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '1根' },
+            { name: '大米/全麦馒头', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '泡好的黄豆、切小块的胡萝卜和洗净切碎的海带入高压锅，加水压 15 分钟至黄豆一抿就化。',
+            '【宝宝先盛出】盛出宝宝份，将豆粒压扁，海带剪碎，滴 2 滴亚麻籽油配主食。',
+            '【大人再调味】大锅加盐、生抽、少许八角香叶{allium:和姜片}小火收汁 5 分钟。'
+          ],
+          nutrients: { protein: 9.8, calcium: 145, iron: 2.9, zinc: 1.3, b12: 0, dha: 15, iodine: 45 }
+        },
+        {
+          id: 'l11', name: '莲藕胡萝卜花生炖豆腐煲 + 软米饭', time: '30分钟', needPrep: true,
+          tags: ['润燥健脾', '粉糯鲜甜'],
+          prepAhead: '选粉藕（七孔藕），生花生提前泡水去红衣压极软',
+          babySafety: '炖好的花生务必彻底压成泥拌入汤汁里，严禁给宝宝吃整颗花生！',
+          babyPortion: '莲藕胡萝卜豆腐软煲（花生压泥）100g + 软米饭 75g',
+          adultPortion: '莲藕花生炖豆腐 1 大锅 + 米饭 2 碗',
+          ingredients: [
+            { name: '粉莲藕', cat: '新鲜蔬菜', qty: '250g' },
+            { name: '卤水北豆腐', cat: '豆制品与植物蛋白', qty: '250g' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '1根' },
+            { name: '生花生仁（炖烂压泥）', cat: '坚果种子与干货', qty: '50g' },
+            { name: '大米', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '莲藕、胡萝卜切小块，与泡好的花生一起入高压锅压 15 分钟至粉糯，开盖加北豆腐咕嘟 5 分钟。',
+            '【宝宝先盛出】盛出宝宝份，将花生彻底压成泥混入浓汤，滴 2 滴亚麻籽油。',
+            '【大人再调味】大锅加盐、生抽、白胡椒粉{allium:、葱花}出锅。'
+          ],
+          nutrients: { protein: 10.6, calcium: 185, iron: 2.6, zinc: 1.3, b12: 0, dha: 18, iodine: 5 }
+        },
+        {
+          id: 'l10', name: '芦笋/春笋嫩尖胡萝卜烩北豆腐 + 软饭', time: '20分钟', needPrep: false,
+          tags: ['春季时令', '补钙高蛋白'],
+          prepAhead: '春笋/芦笋只取最嫩尖部，沸水焯 3 分钟去涩软化',
+          babySafety: '嫩尖切极细小丁，确保宝宝好咀嚼不卡喉',
+          babyPortion: '芦笋胡萝卜烩豆腐 95g + 杂粮软饭 75g',
+          adultPortion: '清炒芦笋香菇豆腐 1 盘 + 米饭 2 碗',
+          ingredients: [
+            { name: '鲜芦笋（或春笋嫩尖）', cat: '新鲜蔬菜', qty: '200g' },
+            { name: '卤水北豆腐', cat: '豆制品与植物蛋白', qty: '250g' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '1根' },
+            { name: '鲜香菇', cat: '新鲜蔬菜', qty: '5朵' },
+            { name: '大米+小米', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '芦笋焯水 2 分钟切细丁；豆腐切小块焯水。',
+            '锅中少油炒软胡萝卜丁和香菇丁，下豆腐和少量清水焖 6 分钟，最后下芦笋翻匀。',
+            '【宝宝先盛出】盛出宝宝份，滴 2 滴核桃油；【大人再调味】加盐、素蚝油{allium:、蒜片}收汁。'
+          ],
+          nutrients: { protein: 9.8, calcium: 190, iron: 2.4, zinc: 1.2, b12: 0, dha: 15, iodine: 5 }
+        },
+        {
+          id: 'l3', name: '香菇毛豆焖豆腐煲 + 胚芽软饭', time: '22分钟', needPrep: true,
+          tags: ['高蛋白高钙', '中式下饭'],
+          prepAhead: '毛豆仁提前解冻，鲜香菇晒太阳 15 分钟',
+          babySafety: '毛豆仁对半切或压扁（防 2 岁以下宝宝整粒呛到）',
+          babyPortion: '香菇毛豆炖豆腐 90g + 胚芽软饭 75g + 焯水小白菜碎',
+          adultPortion: '红烧香菇毛豆豆腐煲 1 盘 + 米饭 2 碗',
+          ingredients: [
+            { name: '卤水北豆腐', cat: '豆制品与植物蛋白', qty: '300g' },
+            { name: '毛豆仁', cat: '豆制品与植物蛋白', qty: '100g' },
+            { name: '鲜香菇', cat: '新鲜蔬菜', qty: '8朵' },
+            { name: '小白菜', cat: '新鲜蔬菜', qty: '200g' },
+            { name: '胚芽米', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '北豆腐切小块焯水；小白菜焯 1 分钟切碎。',
+            '锅中少油煸香香菇丁，加毛豆仁、北豆腐和清水焖煮 12 分钟至软烂。',
+            '【宝宝先盛出】盛出宝宝份（把毛豆压扁），配小白菜碎滴核桃油；【大人再调味】加生抽素蚝油{allium:、姜葱}收汁。'
+          ],
+          nutrients: { protein: 11.0, calcium: 210, iron: 2.8, zinc: 1.2, b12: 0, dha: 15, iodine: 5 }
+        },
+        {
+          id: 'l4', name: '彩椒鹰嘴豆素“肉末”焖饭（电饭煲一锅出）', time: '30分钟', needPrep: true,
+          tags: ['维C促铁吸收', '解放双手'],
+          prepAhead: '使用提前煮熟的鹰嘴豆，甜椒去籽切小丁',
+          babySafety: '甜椒煮软后甜脆不辣，富含维C，大幅提高鹰嘴豆铁吸收',
+          babyPortion: '五彩鹰嘴豆焖饭 110g + 核桃油 3ml',
+          adultPortion: '五彩焖饭 2 大碗（拌生抽海苔碎）',
+          ingredients: [
+            { name: '熟鹰嘴豆', cat: '豆制品与植物蛋白', qty: '120g' },
+            { name: '红黄甜彩椒', cat: '新鲜蔬菜', qty: '1个' },
+            { name: '鲜香菇', cat: '新鲜蔬菜', qty: '5朵' },
+            { name: '嫩玉米粒', cat: '新鲜蔬菜', qty: '60g' },
+            { name: '大米', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '大米淘净入电饭煲，铺上压碎熟鹰嘴豆、彩椒丁、香菇丁、玉米粒，滴 1 小勺油按煮饭键。',
+            '【宝宝先盛出】饭熟拌匀盛给宝宝，撒营养酵母与核桃油；【大人再调味】淋生抽素蚝油拌匀。'
+          ],
+          nutrients: { protein: 8.6, calcium: 70, iron: 2.7, zinc: 1.4, b12: 0.35, dha: 15, iodine: 4 }
+        },
+        {
+          id: 'l8', name: '天贝（Tempeh）时蔬炒软饭', time: '20分钟', needPrep: false,
+          tags: ['发酵易吸收蛋白', '像肉末口感'],
+          prepAhead: '天贝解冻后先蒸 8 分钟去除微苦味，切极细小丁',
+          babySafety: '发酵大豆蛋白质吸收率极高，切细丁软炒后宝宝爱吃',
+          babyPortion: '天贝胡萝卜青豆软炒饭 110g',
+          adultPortion: '香炒天贝时蔬饭 2 大碗',
+          ingredients: [
+            { name: '原味天贝', cat: '豆制品与植物蛋白', qty: '150g' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '半根' },
+            { name: '嫩毛豆/青豆', cat: '豆制品与植物蛋白', qty: '60g' },
+            { name: '西葫芦', cat: '新鲜蔬菜', qty: '半根' },
+            { name: '软米饭', cat: '主食与杂粮', qty: '350g' }
+          ],
+          steps: [
+            '天贝切细丁蒸 8 分钟；胡萝卜西葫芦切丁，青豆焯熟压扁。',
+            '锅中少油煸香天贝丁与蔬菜丁，倒入软米饭加少许温水焖炒 3 分钟。',
+            '【宝宝先盛出】盛出宝宝份撒海苔碎和营养酵母；【大人再调味】加生抽黑胡椒{allium:和葱花}炒香。'
+          ],
+          nutrients: { protein: 11.5, calcium: 110, iron: 2.6, zinc: 1.5, b12: 0.4, dha: 10, iodine: 15 }
+        }
+      ],
+      dinner: [
+        {
+          id: 'd9', name: '冬日大白菜冻豆腐粉丝暖锅（一锅出）', time: '20分钟', needPrep: false,
+          tags: ['冬季热乎', '高钙易消化'],
+          prepAhead: '冬季霜打大白菜最甜嫩，选纯绿豆/红薯细粉丝剪短泡软',
+          babySafety: '粉丝剪成 3cm 短段煮软滑，冻豆腐吸满白菜甜汤软嫩多汁',
+          babyPortion: '白菜冻豆腐软粉丝汤 1 小碗（约 150g）+ 核桃油 2 滴',
+          adultPortion: '热乎白菜豆腐粉丝煲 2 大碗（加白胡椒、香醋）',
+          ingredients: [
+            { name: '冬大白菜/娃娃菜', cat: '新鲜蔬菜', qty: '350g' },
+            { name: '冻豆腐（北豆腐冷冻）', cat: '豆制品与植物蛋白', qty: '250g' },
+            { name: '红薯/绿豆细粉丝', cat: '主食与杂粮', qty: '60g' },
+            { name: '鲜香菇', cat: '新鲜蔬菜', qty: '5朵' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '半根' }
+          ],
+          steps: [
+            '大白菜切小片，香菇胡萝卜切细丝，粉丝泡软剪短。',
+            '锅中少油煸香香菇胡萝卜，下大白菜炒软出水，加清水和冻豆腐炖 10 分钟，再下粉丝煮 3 分钟至软滑。',
+            '【宝宝先盛出】盛出宝宝份，把菜帮切更碎，撒半小勺营养酵母、滴 2 滴核桃油。',
+            '【大人再调味】大锅加盐、生抽、白胡椒粉、香油{allium:、蒜末葱花}热腾腾上桌。'
+          ],
+          nutrients: { protein: 8.6, calcium: 185, iron: 2.3, zinc: 1.0, b12: 0.35, dha: 15, iodine: 5 }
+        },
+        {
+          id: 'd10', name: '山药板栗香菇焖软饭 + 紫菜豆腐清汤', time: '30分钟', needPrep: true,
+          tags: ['秋冬滋补', '健脾高能量'],
+          prepAhead: '买菜场去壳熟板栗或生板栗切碎，山药去皮切 1cm 小丁',
+          babySafety: '板栗务必煮至粉糯并用勺压成粗碎，搭配紫菜清汤更润口',
+          babyPortion: '山药板栗香菇软焖饭 105g + 紫菜豆腐清汤半碗',
+          adultPortion: '板栗山药香菇焖饭 2 大碗 + 紫菜豆腐汤',
+          ingredients: [
+            { name: '铁棍山药', cat: '新鲜蔬菜', qty: '180g' },
+            { name: '去壳板栗仁', cat: '坚果种子与干货', qty: '100g' },
+            { name: '鲜香菇', cat: '新鲜蔬菜', qty: '6朵' },
+            { name: '大米+胚芽米', cat: '主食与杂粮', qty: '180g' },
+            { name: '嫩豆腐+无盐紫菜', cat: '豆制品与植物蛋白', qty: '150g' }
+          ],
+          steps: [
+            '大米淘净入电饭煲（水略多），铺上山药小丁、切碎板栗仁、香菇丁，滴 1 勺植物油按煮饭键。',
+            '煮饭最后 5 分钟顺手烧一锅嫩豆腐紫菜清汤。',
+            '【宝宝先盛出】盛出焖饭，把板栗稍压碎，撒黑芝麻粉与亚麻籽油，配无盐紫菜汤。',
+            '【大人再调味】大人焖饭拌生抽黑胡椒{allium:、葱油}，汤加盐香油。'
+          ],
+          nutrients: { protein: 7.6, calcium: 120, iron: 2.1, zinc: 1.2, b12: 0, dha: 15, iodine: 25 }
+        },
+        {
+          id: 'd1', name: '菌菇嫩豆腐蔬菜疙瘩汤（一锅出）', time: '18分钟', needPrep: false,
+          tags: ['晚间易消化', '高钙温润'],
+          prepAhead: '面粉边滴水边搅拌成极小面疙瘩',
+          babySafety: '疙瘩小而软滑，晚餐吃暖胃不积食',
+          babyPortion: '菌菇豆腐疙瘩汤 1 小碗（约 150g）+ 核桃油 2 滴',
+          adultPortion: '鲜菌豆腐疙瘩汤 2 大碗（加香醋、胡椒粉）',
+          ingredients: [
+            { name: '中筋面粉', cat: '主食与杂粮', qty: '100g' },
+            { name: '内酯豆腐/嫩豆腐', cat: '豆制品与植物蛋白', qty: '200g' },
+            { name: '白玉菇/海鲜菇', cat: '新鲜蔬菜', qty: '100g' },
+            { name: '熟番茄', cat: '新鲜蔬菜', qty: '1个' },
+            { name: '油菜/菠菜叶', cat: '新鲜蔬菜', qty: '1小把' }
+          ],
+          steps: [
+            '番茄去皮切丁，白玉菇切短段，青菜焯水切碎，嫩豆腐切小丁。',
+            '热锅少油炒出番茄汁，加菌菇翻炒，冲入清水烧开。撒入小面疙瘩搅拌，下豆腐丁煮 5 分钟，最后下青菜碎。',
+            '【宝宝先盛出】盛出原味宝宝份，滴 2 滴核桃油；【大人再调味】加盐、生抽、白胡椒粉、香油{allium:、葱花}。'
+          ],
+          nutrients: { protein: 6.5, calcium: 115, iron: 1.8, zinc: 0.9, b12: 0, dha: 12, iodine: 5 }
+        },
+        {
+          id: 'd5', name: '番茄扁豆蔬菜泥拌软乌冬 + 焯水芥兰碎', time: '20分钟', needPrep: false,
+          tags: ['补铁补钙', '维K锁钙'],
+          prepAhead: '用红扁豆 15 分钟即可煮成绵密素肉酱',
+          babySafety: '芥兰/小油菜焯水切极细碎，拌入浓郁番茄豆酱里宝宝完全不抗拒',
+          babyPortion: '番茄红扁豆软乌冬 100g + 芥兰叶碎',
+          adultPortion: '番茄素肉酱炒乌冬 2 盘 + 白灼芥兰',
+          ingredients: [
+            { name: '低钠乌冬面/软面条', cat: '主食与杂粮', qty: '250g' },
+            { name: '红扁豆', cat: '豆制品与植物蛋白', qty: '80g' },
+            { name: '熟番茄', cat: '新鲜蔬菜', qty: '2个' },
+            { name: '芥兰/小油菜', cat: '新鲜蔬菜', qty: '200g' }
+          ],
+          steps: [
+            '番茄去皮切丁与红扁豆加水炖 15 分钟成浓稠红酱。',
+            '另起锅焯熟芥兰/油菜，同锅煮软乌冬面。',
+            '【宝宝先盛出】剪短乌冬面，淋番茄扁豆酱，拌入切极细的芥兰叶碎和少许营养酵母。',
+            '【大人再调味】剩余面与酱加盐、黑胡椒、生抽翻拌，芥兰淋白灼汁{allium:与蒜油}。'
+          ],
+          nutrients: { protein: 8.4, calcium: 120, iron: 3.2, zinc: 1.2, b12: 0.35, dha: 10, iodine: 5 }
+        },
+        {
+          id: 'd6', name: '土豆胡萝卜炖鹰嘴豆咖喱（零辣版）+ 软饭', time: '25分钟', needPrep: true,
+          tags: ['全蛋白', '宝宝不挑食'],
+          prepAhead: '提前备好熟鹰嘴豆；宝宝版仅用微香姜黄粉+椰浆，不加辣咖喱',
+          babySafety: '椰浆提供健康脂肪与香甜口感，提升素食能量密度',
+          babyPortion: '微香椰浆鹰嘴豆炖菜 95g + 软米饭 75g',
+          adultPortion: '日式素咖喱饭 2 大盘',
+          ingredients: [
+            { name: '熟鹰嘴豆', cat: '豆制品与植物蛋白', qty: '120g' },
+            { name: '土豆', cat: '新鲜蔬菜', qty: '1个' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '1根' },
+            { name: '纯椰浆（无糖）', cat: '纯素常备营养调料', qty: '100ml' },
+            { name: '大米', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '土豆、胡萝卜切 1cm 小丁，少油略炒后加熟鹰嘴豆、清水焖煮 15 分钟至软绵，倒入纯椰浆煮开。',
+            '【宝宝先盛出】盛出宝宝份（撒微量姜黄粉调色增香），把鹰嘴豆稍压碎拌软饭。',
+            '【大人再调味】大锅加入素咖喱块或咖喱粉、盐{allium:、洋葱}煮至浓稠。'
+          ],
+          nutrients: { protein: 7.8, calcium: 65, iron: 2.4, zinc: 1.3, b12: 0, dha: 10, iodine: 5 }
+        },
+        {
+          id: 'd7', name: '豆腐香菇素小馄饨（紫菜清汤）', time: '20分钟', needPrep: true,
+          tags: ['高钙高蛋白', '冷冻常备'],
+          prepAhead: '可周末多包 40 个冷冻，平时下班 5 分钟煮好',
+          babySafety: '馄饨皮煮透软滑，宝宝用勺子舀着吃超有成就感',
+          babyPortion: '素小馄饨 6-8 个（紫菜清汤）',
+          adultPortion: '鲜香素馄饨 2 大碗（加紫菜、香醋辣椒油）',
+          ingredients: [
+            { name: '薄馄饨皮', cat: '主食与杂粮', qty: '250g' },
+            { name: '北豆腐（挤干）', cat: '豆制品与植物蛋白', qty: '200g' },
+            { name: '鲜香菇', cat: '新鲜蔬菜', qty: '6朵' },
+            { name: '胡萝卜', cat: '新鲜蔬菜', qty: '半根' },
+            { name: '无盐紫菜', cat: '坚果种子与干货', qty: '8g' }
+          ],
+          steps: [
+            '香菇、胡萝卜切极细末少油炒香，与捏碎挤干的北豆腐、1 勺营养酵母、少许香油拌匀成宝宝馅。',
+            '先包 15 个无盐宝宝小馄饨；剩余馅料加盐、生抽、素蚝油{allium:和葱姜末}包大人馄饨。',
+            '沸水同锅分批煮熟，宝宝碗用紫菜清汤+2滴亚麻籽油；大人碗按喜好加醋辣。'
+          ],
+          nutrients: { protein: 8.8, calcium: 160, iron: 2.2, zinc: 1.0, b12: 0.4, dha: 15, iodine: 22 }
+        },
+        {
+          id: 'd3', name: '南瓜腰果浓汤贝壳面 + 蒸口蘑豆腐丸', time: '25分钟', needPrep: false,
+          tags: ['金黄顺滑', '无油清蒸丸子'],
+          prepAhead: '南瓜切块蒸熟与泡软腰果打成浓汤',
+          babySafety: '豆腐丸清蒸不油炸，软嫩多汁，1岁9个月可轻松咬断',
+          babyPortion: '南瓜浓汤小面 90g + 蒸豆腐丸 2 个',
+          adultPortion: '南瓜浓汤意面 2 碗 + 蒸豆腐丸（蘸生抽汁）',
+          ingredients: [
+            { name: '贝贝南瓜', cat: '新鲜蔬菜', qty: '300g' },
+            { name: '原味腰果', cat: '坚果种子与干货', qty: '35g' },
+            { name: '北豆腐', cat: '豆制品与植物蛋白', qty: '200g' },
+            { name: '口蘑/香菇', cat: '新鲜蔬菜', qty: '100g' },
+            { name: '儿童贝壳面', cat: '主食与杂粮', qty: '150g' }
+          ],
+          steps: [
+            '口蘑切极细末，与压碎北豆腐、淀粉、半小勺营养酵母搓成小丸子，与南瓜块同蒸 12 分钟。',
+            '蒸熟南瓜与泡软腰果加温水打成丝滑浓汤，回锅下煮软贝壳面咕嘟 2 分钟。',
+            '【宝宝先盛出】盛出宝宝份南瓜浓汤面，放 2 颗软嫩豆腐丸；【大人再调味】加海盐黑胡椒。'
+          ],
+          nutrients: { protein: 9.0, calcium: 155, iron: 2.1, zinc: 1.4, b12: 0.35, dha: 10, iodine: 5 }
+        },
+        {
+          id: 'd8', name: '山药莲子素菌豆腐汤 + 烤红薯', time: '25分钟', needPrep: false,
+          tags: ['秋冬润燥', '清淡好眠'],
+          prepAhead: '鲜莲子去芯，鲜山药戴手套削皮',
+          babySafety: '莲子务必煮至一抿即化并压碎，避免硬颗粒',
+          babyPortion: '山药菌菇软豆腐汤 1 碗 + 蒸软红薯 60g + 坚果粉 3g',
+          adultPortion: '山药莲子菌汤 2 大碗 + 烤红薯',
+          ingredients: [
+            { name: '铁棍山药', cat: '新鲜蔬菜', qty: '200g' },
+            { name: '白玉菇/杏鲍菇', cat: '新鲜蔬菜', qty: '120g' },
+            { name: '嫩豆腐', cat: '豆制品与植物蛋白', qty: '150g' },
+            { name: '红薯', cat: '新鲜蔬菜', qty: '300g' },
+            { name: '去芯莲子', cat: '坚果种子与干货', qty: '30g' }
+          ],
+          steps: [
+            '红薯洗净蒸熟或烤熟；莲子、山药、菌菇炖 20 分钟至粉糯，最后 5 分钟加嫩豆腐。',
+            '【宝宝先盛出】盛出宝宝份压碎莲子，撒坚果粉；【大人再调味】加盐、枸杞、白胡椒粉。'
+          ],
+          nutrients: { protein: 6.2, calcium: 110, iron: 1.7, zinc: 1.0, b12: 0, dha: 10, iodine: 5 }
+        },
+        {
+          id: 'd2', name: '黑芝麻鹰嘴豆泥海苔饭团 + 冬瓜海带汤', time: '18分钟', needPrep: true,
+          tags: ['钙锌双补', '手抓乐趣'],
+          prepAhead: '使用冷冻熟鹰嘴豆泥，解冻拌入黑芝麻酱即可',
+          babySafety: '捏成乒乓球大小饭团，外裹剪碎的柔软无盐海苔',
+          babyPortion: '黑芝麻豆泥海苔小饭团 3 个 + 冬瓜海带汤半碗',
+          adultPortion: '大号豆泥饭团 4 个 + 冬瓜海带鲜汤 2 碗',
+          ingredients: [
+            { name: '软米饭', cat: '主食与杂粮', qty: '350g' },
+            { name: '熟鹰嘴豆泥', cat: '豆制品与植物蛋白', qty: '100g' },
+            { name: '纯黑芝麻酱', cat: '纯素常备营养调料', qty: '1.5勺' },
+            { name: '无盐海苔', cat: '坚果种子与干货', qty: '4张' },
+            { name: '冬瓜', cat: '新鲜蔬菜', qty: '250g' },
+            { name: '裙带菜/海带', cat: '坚果种子与干货', qty: '20g' }
+          ],
+          steps: [
+            '冬瓜切薄片与泡发裙带菜煮 10 分钟成清爽底汤。',
+            '熟鹰嘴豆泥拌黑芝麻酱包入温软米饭捏成小饭团，裹海苔碎。',
+            '【宝宝先盛出】原味汤配 3 个小饭团；【大人再调味】汤加盐香油。'
+          ],
+          nutrients: { protein: 7.4, calcium: 150, iron: 2.3, zinc: 1.3, b12: 0, dha: 10, iodine: 38 }
+        },
+        {
+          id: 'd4', name: '丝瓜木耳炒豆腐 + 小米杂豆软饭', time: '20分钟', needPrep: false,
+          tags: ['清甜补铁', '夏季清爽'],
+          prepAhead: '黑木耳温水泡发 30 分钟切极细末',
+          babySafety: '丝瓜去皮去硬瓤煮至软绵，木耳切极细末',
+          babyPortion: '丝瓜木耳嫩豆腐 90g + 小米软饭 70g',
+          adultPortion: '丝瓜木耳烧豆腐 1 盘 + 杂粮饭 2 碗',
+          ingredients: [
+            { name: '丝瓜', cat: '新鲜蔬菜', qty: '1根' },
+            { name: '北豆腐/嫩豆腐', cat: '豆制品与植物蛋白', qty: '250g' },
+            { name: '黑木耳（现泡）', cat: '坚果种子与干货', qty: '12g' },
+            { name: '大米+小米', cat: '主食与杂粮', qty: '180g' }
+          ],
+          steps: [
+            '电饭煲煮小米软饭；锅中少油炒软丝瓜和木耳碎，加豆腐和少许水焖 6 分钟。',
+            '【宝宝先盛出】盛出宝宝份滴亚麻籽油；【大人再调味】加盐素蚝油{allium:、蒜末}出锅。'
+          ],
+          nutrients: { protein: 8.2, calcium: 165, iron: 2.9, zinc: 0.9, b12: 0, dha: 18, iodine: 5 }
+        }
+      ],
+      snackAM: [
+        { id: 'sa8', name: '冬日温热砂糖橘/沃柑去膜果肉', time: '5分钟', note: '冬季菜场最常见维C果，促午饭植物铁吸收', safety: '剥去白膜和籽，掰成小瓣防呛', ingredients: [{ name: '砂糖橘/沃柑', cat: '应季水果', qty: '500g' }], nutrients: { iron: 0.2, calcium: 32, protein: 0.7, zinc: 0.1 } },
+        { id: 'sa1', name: '金奇异果（猕猴桃）小块', time: '5分钟', note: '超高维C，大幅提升植物铁吸收率', safety: '去皮切 1.5cm 软块，叉子或手抓', ingredients: [{ name: '猕猴桃/奇异果', cat: '应季水果', qty: '3个' }], nutrients: { iron: 0.3, calcium: 20, protein: 0.8, zinc: 0.1 } },
+        { id: 'sa3', name: '甜橙去膜果肉 + 几口温水', time: '5分钟', note: '维C丰富，酸甜开胃', safety: '剥去白色果膜，切小段方便咀嚼', ingredients: [{ name: '甜橙', cat: '应季水果', qty: '4个' }], nutrients: { iron: 0.2, calcium: 35, protein: 0.7, zinc: 0.1 } },
+        { id: 'sa9', name: '原味清蒸雪梨块（无糖润肺）', time: '10分钟', note: '冬天干燥，清蒸雪梨温热润肺不凉胃', safety: '去皮去核蒸 10 分钟至软糯', ingredients: [{ name: '雪梨/皇冠梨', cat: '应季水果', qty: '3个' }], nutrients: { iron: 0.2, calcium: 14, protein: 0.4, zinc: 0.1 } },
+        { id: 'sa4', name: '去皮蒸苹果软条', time: '8分钟', note: '温和润肠，秋冬季不凉胃', safety: '生苹果偏硬易呛，1岁9个月蒸 5 分钟微软最安全', ingredients: [{ name: '苹果', cat: '应季水果', qty: '3个' }], nutrients: { iron: 0.2, calcium: 10, protein: 0.3, zinc: 0.1 } },
+        { id: 'sa2', name: '纵切草莓 + 压扁蓝莓', time: '5分钟', note: '富含维C与花青素', safety: '草莓纵切4瓣，蓝莓务必压扁防呛', ingredients: [{ name: '新鲜草莓', cat: '应季水果', qty: '1盒' }, { name: '新鲜蓝莓', cat: '应季水果', qty: '1盒' }], nutrients: { iron: 0.4, calcium: 18, protein: 0.6, zinc: 0.1 } },
+        { id: 'sa6', name: '熟透秋月梨去皮小块', time: '5分钟', note: '秋季生津润燥', safety: '选汁多软糯雪梨切小薄块', ingredients: [{ name: '秋月梨', cat: '应季水果', qty: '3个' }], nutrients: { iron: 0.2, calcium: 12, protein: 0.4, zinc: 0.1 } },
+        { id: 'sa5', name: '红心火龙果小丁', time: '5分钟', note: '润肠通便，植物白蛋白丰富', safety: '切小方块用叉子吃', ingredients: [{ name: '红心火龙果', cat: '应季水果', qty: '2个' }], nutrients: { iron: 0.5, calcium: 15, protein: 1.0, zinc: 0.2 } },
+        { id: 'sa7', name: '纵切四瓣葡萄 + 圣女果', time: '5分钟', note: '维C与抗氧化物双补', safety: '4岁前圆形水果务必纵切四瓣！', ingredients: [{ name: '无籽葡萄', cat: '应季水果', qty: '1串' }, { name: '圣女果', cat: '应季水果', qty: '1盒' }], nutrients: { iron: 0.3, calcium: 16, protein: 0.7, zinc: 0.1 } },
+        { id: 'sa10', name: '熟水蜜桃小块 / 去籽西瓜丁', time: '5分钟', note: '盛夏清甜补水', safety: '去皮彻底去籽切小块', ingredients: [{ name: '水蜜桃/西瓜', cat: '应季水果', qty: '500g' }], nutrients: { iron: 0.3, calcium: 12, protein: 0.6, zinc: 0.1 } }
+      ],
+      snackPM: [
+        { id: 'sp8', name: '烤/蒸软蜜薯块 + 纯黑芝麻酱微蘸', time: '10分钟', note: '冬季街头最香甜根茎，补钙又暖胃', safety: '选软糯蜜薯，温热吃不凉肚子', ingredients: [{ name: '蜜薯/红薯', cat: '新鲜蔬菜', qty: '300g' }], nutrients: { protein: 2.0, calcium: 75, iron: 1.0, zinc: 0.4 } },
+        { id: 'sp7', name: '温热黑芝麻核桃糊（半小碗）', time: '5分钟', note: '冬日暖胃！补钙补铁，浓香好吸收', safety: '调成顺滑米糊状，不加白糖', ingredients: [{ name: '纯黑芝麻核桃粉', cat: '坚果种子与干货', qty: '1罐' }], nutrients: { protein: 2.6, calcium: 110, iron: 1.2, zinc: 0.6, dha: 15 } },
+        { id: 'sp3', name: '蒸贝贝南瓜小块 + 熟南瓜子核桃粉', time: '10分钟', note: '天然甘甜，补锌补维A', safety: '坚果磨极细粉撒在软南瓜表面', ingredients: [{ name: '贝贝南瓜', cat: '新鲜蔬菜', qty: '1个' }], nutrients: { protein: 2.2, calcium: 28, iron: 0.9, zinc: 0.9, dha: 12 } },
+        { id: 'sp5', name: '鹰嘴豆泥蘸软蒸胡萝卜条', time: '8分钟', note: '锻炼手眼协调，补充植物蛋白和锌', safety: '胡萝卜条务必蒸至一捏即软', ingredients: [{ name: '胡萝卜', cat: '新鲜蔬菜', qty: '2根' }], nutrients: { protein: 2.8, calcium: 25, iron: 0.8, zinc: 0.6 } },
+        { id: 'sp6', name: '烤无盐海苔碎 + 软蒸山药条', time: '10分钟', note: '补碘与温和健脾碳水', safety: '选配料只有“紫菜”的无盐海苔', ingredients: [{ name: '铁棍山药', cat: '新鲜蔬菜', qty: '1根' }], nutrients: { protein: 1.6, calcium: 22, iron: 0.6, zinc: 0.3, iodine: 20 } },
+        { id: 'sp1', name: '香蕉牛油果黑芝麻奶昔', time: '5分钟', note: '高能量密度+高钙+好脂肪，长肉神器', safety: '用吸管杯喝，喝完漱口', ingredients: [{ name: '香蕉', cat: '应季水果', qty: '2根' }, { name: '牛油果', cat: '应季水果', qty: '1个' }], nutrients: { protein: 2.5, calcium: 85, iron: 0.8, zinc: 0.5, dha: 10 } },
+        { id: 'sp2', name: '无糖腰果酱抹全麦小馒头片', time: '5分钟', note: '优质油脂+补锌+蛋白加餐', safety: '坚果酱温水调稀抹薄层防粘喉', ingredients: [{ name: '纯腰果酱/花生酱', cat: '纯素常备营养调料', qty: '1瓶' }], nutrients: { protein: 3.2, calcium: 30, iron: 0.7, zinc: 0.8 } },
+        { id: 'sp4', name: '嫩豆腐拌香蕉泥（纯素“酸奶”）', time: '5分钟', note: '丝滑像酸奶，快速补钙补蛋白', safety: '内酯豆腐沸水烫 2 分钟去豆腥', ingredients: [{ name: '内酯豆腐', cat: '豆制品与植物蛋白', qty: '1盒' }], nutrients: { protein: 4.0, calcium: 95, iron: 0.8, zinc: 0.4 } }
+      ]
+    };
+
+    const RECIPE_SEASONS = {
+      b9: ['winter', 'autumn'], b1: ['autumn', 'winter'], b10: ['spring', 'winter'], b4: ['autumn', 'winter', 'spring'],
+      b5: ['spring', 'summer', 'autumn', 'winter'], b7: ['autumn', 'winter'], b3: ['spring', 'summer', 'autumn', 'winter'],
+      b2: ['spring', 'summer'], b6: ['autumn', 'winter'], b8: ['spring', 'summer', 'autumn', 'winter'],
+      l9: ['winter', 'autumn'], l5: ['winter', 'autumn'], l1: ['winter', 'autumn', 'spring', 'summer'],
+      l6: ['spring', 'winter'], l2: ['spring', 'autumn', 'winter'], l7: ['winter', 'autumn', 'spring'],
+      l11: ['autumn', 'winter'], l10: ['spring'], l3: ['summer', 'spring'], l4: ['summer', 'autumn', 'spring'], l8: ['summer', 'spring', 'autumn'],
+      d9: ['winter'], d10: ['autumn', 'winter'], d1: ['winter', 'spring', 'autumn', 'summer'], d5: ['winter', 'spring', 'autumn'],
+      d6: ['winter', 'autumn', 'spring', 'summer'], d7: ['winter', 'spring', 'autumn', 'summer'], d3: ['autumn', 'winter'],
+      d8: ['autumn', 'winter'], d2: ['summer', 'autumn'], d4: ['summer'],
+      sa8: ['winter'], sa1: ['winter', 'autumn', 'spring'], sa3: ['winter', 'spring'], sa9: ['winter', 'autumn'],
+      sa4: ['winter', 'autumn'], sa2: ['spring', 'summer'], sa6: ['autumn', 'winter'], sa5: ['summer', 'autumn'],
+      sa7: ['summer', 'autumn'], sa10: ['summer'],
+      sp8: ['winter', 'autumn'], sp7: ['winter', 'autumn'], sp3: ['autumn', 'winter'], sp5: ['winter', 'spring', 'autumn'],
+      sp6: ['autumn', 'winter', 'spring'], sp1: ['spring', 'summer', 'autumn', 'winter'], sp2: ['spring', 'summer', 'autumn', 'winter'],
+      sp4: ['summer', 'spring', 'autumn']
+    };
+
+    const WEEKEND_PREP = [
+      { id: 'wp1', title: '豆泥战备库（15分钟）', desc: '高压锅一次煮熟鹰嘴豆 + 毛豆仁，部分压泥按顿冷冻，工作日 2 分钟就能拌饭、做抹酱。' },
+      { id: 'wp2', title: '综合补锌健脑坚果粉（5分钟）', desc: '熟核桃、熟南瓜子、熟黑芝麻 1:1:1 打细粉冷藏，每天撒 1 小勺轻松补钙、锌、Omega-3。' },
+      { id: 'wp3', title: '阳光香菇维D激活（10分钟）', desc: '鲜香菇菌褶朝上晒太阳 15–30 分钟再切丁分装，天然提升植物维D含量。' },
+      { id: 'wp4', title: '无盐宝宝番茄浓酱（10分钟）', desc: '3 个熟番茄去皮炒浓酱分装，下班回家 8 分钟就能出一锅开胃素面。' },
+      { id: 'wp5', title: '手工豆腐香菇小馄饨（按需）', desc: '周末多包一盒冷冻，应急时 5 分钟煮好不慌张。' }
+    ];
+
+    const DAILY_RHYTHM = [
+      { time: '前一晚 21:00', title: '泡豆 / 预约暖粥（2分钟）', desc: '有黄豆/黑豆/藜麦提前泡水；早餐喝粥直接电饭煲预约。' },
+      { time: '07:00–07:30', title: '起床奶 + 快手早餐', desc: '热好主食与豆制品，顺手打勾今日 VD3 / B12。' },
+      { time: '09:45', title: '高维C当季水果加餐', desc: '吃橙子/猕猴桃/蒸梨等，促进植物铁吸收。' },
+      { time: '11:30', title: '午餐「一锅出」（20分钟）', desc: '少油少盐炖炒 → 先盛宝宝份滴亚麻籽油 → 大锅加盐酱油给爸妈调味。' },
+      { time: '15:00–15:30', title: '午睡后奶 + 能量小点心', desc: '补充健康脂肪与蛋白，防止胃容量小导致热量不够。' },
+      { time: '17:45', title: '清淡暖胃晚餐「一锅出」', desc: '豆腐/菌菇/时令蔬菜软汤面或焖饭，同样先盛宝宝再给大人调味。' },
+      { time: '20:00', title: '睡前奶 + 漱口刷牙', desc: '喝完睡前奶记得喝口白水并认真刷牙护乳牙。' }
+    ];
+
+    const GUIDE_CARDS = [
+      {
+        title: '🌿 顺应四时 · 当地菜场时令食养',
+        items: [
+          '冬季（当前）：大白菜、白萝卜、胡萝卜、冬菠菜、芥兰、山药、红薯、鲜香菇 + 砂糖橘/甜橙/猕猴桃/蒸雪梨，主打暖胃炖煲与热汤面。',
+          '春季：春菠菜、豌豆尖、芦笋、小白菜 + 高钙北豆腐与草莓蓝莓，抓住春季长高期。',
+          '夏季：丝瓜、冬瓜、毛豆、甜玉米、熟番茄 + 水蜜桃西瓜，清爽开胃多补水。',
+          '秋季：贝贝南瓜、铁棍山药、粉莲藕、板栗、秋月梨，润燥健脾打好底子。'
+        ]
+      },
+      {
+        title: '🥗 纯素宝宝 6 大核心营养怎么补？',
+        items: [
+          '维生素 B12（必补！）：植物几乎不含活性 B12，需靠幼儿配方奶 + B12 强化营养酵母 + 儿科/营养师建议的儿童 B12 滴剂。',
+          '铁 Iron：植物铁务必「同餐配维C」（番茄、彩椒、猕猴桃、橙子），吸收率翻倍。',
+          '钙 Calcium：优先选卤水/石膏北豆腐、冻豆腐、千张、纯黑芝麻酱、焯水绿叶菜 + 配方奶。',
+          '锌 / VD / DHA / 碘：南瓜子粉与腰果补锌；每日 VD3 400–600 IU；海藻油 DHA + 亚麻籽油/核桃油；每周 2–3 次无盐海苔或海带汤补碘。'
+        ]
+      },
+      {
+        title: '🛡️ 1岁9个月～3岁防呛噎安全红线',
+        items: [
+          '坚果与种子（核桃、腰果、南瓜子、花生）：4岁前禁整粒！必须磨细粉或打顺滑酱（抹酱调稀防粘喉）。',
+          '圆滑颗粒（葡萄、蓝莓、圣女果）：必须纵切 4 瓣，蓝莓需压扁。',
+          '整颗圆豆（黄豆、鹰嘴豆、毛豆仁）：给 2 岁以下宝宝吃时用勺背压扁或切碎。',
+          '儿保体检建议：每 6–12 个月关注身高体重曲线，可遵医嘱监测血红蛋白、铁蛋白、B12 和 25-羟维D。'
+        ]
+      }
+    ];
+
+    const DAYS_CN = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    const WEEK_ORDER = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+
+    function detectCurrentSeason() {
+      const m = new Date().getMonth() + 1;
+      if (m >= 3 && m <= 5) return 'spring';
+      if (m >= 6 && m <= 8) return 'summer';
+      if (m >= 9 && m <= 11) return 'autumn';
+      return 'winter';
+    }
+
+    function isRecipeInSeason(id, season) {
+      const list = RECIPE_SEASONS[id];
+      return !list || list.includes(season);
+    }
+
+    function getSeasonalPool(slot, season) {
+      const inSeason = RECIPES[slot].filter(r => isRecipeInSeason(r.id, season));
+      return inSeason.length >= 4 ? inSeason : RECIPES[slot];
+    }
+
+    function formatDateISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // Map JS Date to Monday=0..Sunday=6
+    function dateToDayIndex(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const jsDay = dt.getDay(); // 0=Sun..6=Sat
+      return (jsDay + 6) % 7;
+    }
+
+    // ===========================
+    // 3. STATE & PERSISTENCE
+    // ===========================
+    const STORAGE_KEY = 'subao_shiguang_warm_v3';
+
+    function getDefaultWeekPlan(season) {
+      const s = season || detectCurrentSeason();
+      const bs = getSeasonalPool('breakfast', s);
+      const sas = getSeasonalPool('snackAM', s);
+      const ls = getSeasonalPool('lunch', s);
+      const sps = getSeasonalPool('snackPM', s);
+      const ds = getSeasonalPool('dinner', s);
+      return WEEK_ORDER.map((_, i) => ({
+        breakfast: bs[i % bs.length].id,
+        snackAM: sas[i % sas.length].id,
+        lunch: ls[i % ls.length].id,
+        snackPM: sps[i % sps.length].id,
+        dinner: ds[i % ds.length].id
+      }));
+    }
+
+    function loadState() {
+      const defSeason = detectCurrentSeason();
+      const todayISO = formatDateISO(new Date());
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.weekPlan) && p.weekPlan.length === 7) {
+            if (!p.birthDate) p.birthDate = getDefaultBirthDate();
+            p.selectedDate = todayISO; // 每次打开默认回到今天，月龄随每一天自动增长
+            if (!p.season || !SEASONS[p.season]) p.season = defSeason;
+            const age = calcBabyAge(p.birthDate, p.selectedDate);
+            p.stage = deriveStageKey(age.totalMonths);
+            return p;
+          }
+        }
+      } catch (e) {}
+      const defBirth = getDefaultBirthDate();
+      const initAge = calcBabyAge(defBirth, todayISO);
+      return {
+        birthDate: defBirth,
+        stage: deriveStageKey(initAge.totalMonths),
+        season: defSeason,
+        noAllium: true,
+        activeTab: 'today',
+        selectedDate: todayISO,
+        tipsOpen: false,
+        weekPlan: getDefaultWeekPlan(defSeason),
+        milkByDay: [450, 450, 450, 450, 450, 450, 450],
+        supplementsByDay: WEEK_ORDER.map(() => ({ b12: true, vitd: true, dha: true })),
+        prepChecked: {},
+        shoppingChecked: {},
+        customItems: []
+      };
+    }
+
+    function getDefaultBirthDate() {
+      // 默认比今天小 1岁9个月（21个月）
+      const d = new Date();
+      d.setMonth(d.getMonth() - 21);
+      return formatDateISO(d);
+    }
+
+    function calcBabyAge(birthStr, targetStr) {
+      const [by, bm, bd] = (birthStr || getDefaultBirthDate()).split('-').map(Number);
+      const [ty, tm, td] = (targetStr || formatDateISO(new Date())).split('-').map(Number);
+      const birth = new Date(by, bm - 1, bd);
+      const target = new Date(ty, tm - 1, td);
+      if (target < birth) {
+        return { years: 0, months: 0, days: 0, totalMonths: 0, fullText: '即将出生', shortText: '0个月' };
+      }
+
+      let years = ty - by;
+      let months = tm - bm;
+      let days = td - bd;
+
+      if (days < 0) {
+        const prevMonthLastDay = new Date(ty, tm - 1, 0).getDate();
+        days += prevMonthLastDay;
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
+
+      const totalMonths = years * 12 + months;
+      let shortText = '';
+      if (years > 0 && months > 0) shortText = `${years}岁${months}个月`;
+      else if (years > 0) shortText = `${years}岁`;
+      else shortText = `${months}个月`;
+
+      const fullText = days > 0 ? `${shortText}${days}天` : shortText;
+      return { years, months, days, totalMonths, fullText, shortText };
+    }
+
+    function deriveStageKey(totalMonths) {
+      if (totalMonths >= 30) return '30m';
+      if (totalMonths >= 24) return '24m';
+      if (totalMonths >= 22) return '22m';
+      return '21m';
+    }
+
+    function getAgeInfo(dateStr) {
+      return calcBabyAge(state.birthDate, dateStr || state.selectedDate);
+    }
+
+    function getCurrentStageKey() {
+      const info = getAgeInfo(state.selectedDate);
+      return deriveStageKey(info.totalMonths);
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getActiveDayIdx() {
+      return dateToDayIndex(state.selectedDate);
+    }
+
+    function findRecipe(slot, id) {
+      return RECIPES[slot].find(r => r.id === id) || RECIPES[slot][0];
+    }
+
+    function formatText(text) {
+      if (!text) return '';
+      if (state.noAllium) return text.replace(/\{allium:[^}]*\}/g, '');
+      return text.replace(/\{allium:([^}]*)\}/g, '$1');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    // ===========================
+    // 4. NUTRITION CALCULATION
+    // ===========================
+    function calcDayNutrition(dayIdx) {
+      const plan = state.weekPlan[dayIdx];
+      const stageKey = getCurrentStageKey();
+      const milkMl = state.milkByDay[dayIdx] ?? STAGES[stageKey].defaultMilk;
+      const supp = state.supplementsByDay[dayIdx] || { b12: false, vitd: false, dha: false };
+
+      const m = milkMl / 100;
+      const totals = {
+        protein: m * 2.2,
+        calcium: m * 85,
+        iron: m * 1.0,
+        zinc: m * 0.6,
+        b12: m * 0.18 + (supp.b12 ? 0.5 : 0),
+        vitd: m * 45 + (supp.vitd ? 400 : 0),
+        dha: m * 10 + (supp.dha ? 80 : 0),
+        iodine: m * 12
+      };
+
+      ['breakfast', 'snackAM', 'lunch', 'snackPM', 'dinner'].forEach(slot => {
+        const r = findRecipe(slot, plan[slot]);
+        if (r && r.nutrients) {
+          Object.keys(r.nutrients).forEach(k => {
+            if (totals[k] !== undefined) totals[k] += r.nutrients[k];
+          });
+        }
+      });
+
+      return totals;
+    }
+
+    // ===========================
+    // 5. RENDERERS
+    // ===========================
+    function renderHeader() {
+      const todayAge = calcBabyAge(state.birthDate, formatDateISO(new Date()));
+      const stageKey = getCurrentStageKey();
+      state.stage = stageKey;
+      const cfg = STAGES[stageKey];
+      const scfg = SEASONS[state.season];
+      document.getElementById('headerSubtitle').textContent =
+        `宝宝今天 ${todayAge.fullText}（${todayAge.totalMonths}月龄）· ${cfg.phaseText} · ${scfg.short}时令 · 纯素（无蛋奶${state.noAllium ? '、无五辛' : ''}）`;
+
+      document.getElementById('birthDateInput').value = state.birthDate;
+      document.getElementById('seasonSelect').value = state.season;
+      const previewEl = document.getElementById('agePreviewText');
+      if (previewEl) {
+        previewEl.textContent = `🎂 自动计算：今天 ${todayAge.fullText}（${todayAge.totalMonths}月龄）· 自动匹配「${cfg.phaseText}」营养标准，每天零点自动成长 +1 天`;
+      }
+
+      const noAlliumBtn = document.getElementById('noAlliumBtn');
+      if (state.noAllium) {
+        noAlliumBtn.textContent = '已开启（无葱姜蒜）';
+        noAlliumBtn.style.backgroundColor = '#3B8E5B';
+        noAlliumBtn.style.color = '#FFFFFF';
+      } else {
+        noAlliumBtn.textContent = '已关闭';
+        noAlliumBtn.style.backgroundColor = '#EAE5D9';
+        noAlliumBtn.style.color = '#5C615D';
+      }
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.dataset.active = btn.dataset.tab === state.activeTab ? 'true' : 'false';
+      });
+      ['today', 'week', 'shopping', 'prep', 'guide'].forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        if (t === state.activeTab) sec.classList.remove('hidden');
+        else sec.classList.add('hidden');
+      });
+    }
+
+    function renderDateAndTips() {
+      const stageKey = getCurrentStageKey();
+      const cfg = STAGES[stageKey];
+      const scfg = SEASONS[state.season];
+      const ageOnDate = getAgeInfo(state.selectedDate);
+      document.getElementById('datePicker').value = state.selectedDate;
+
+      const [y, m, d] = state.selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const weekdayText = DAYS_CN[dt.getDay()];
+      const isToday = state.selectedDate === formatDateISO(new Date());
+
+      document.getElementById('dateSubLabel').innerHTML = `
+        <span><strong style="color:#2E322F;">${weekdayText}</strong>${isToday ? '（今天）' : ''} · 宝宝 <strong style="color:#2E322F;">${ageOnDate.fullText}</strong></span>
+        <span class="season-pill">🍃 ${scfg.short}时令</span>
+      `;
+
+      document.getElementById('tipsToggleTitle').innerHTML = `<span>👶</span><span>${ageOnDate.shortText}宝宝吃饭要点 & ${scfg.short}时令（点开看）</span>`;
+      const tipsBody = document.getElementById('tipsBody');
+      const tipsArrow = document.getElementById('tipsArrow');
+      if (state.tipsOpen) {
+        tipsBody.classList.remove('hidden');
+        tipsArrow.textContent = '收起 ▴';
+      } else {
+        tipsBody.classList.add('hidden');
+        tipsArrow.textContent = '展开 ▾';
+      }
+
+      tipsBody.innerHTML = `
+        <div class="p-2.5 soft-tile space-y-1">
+          <div class="font-semibold" style="color:#2F7D4E;">🥬 ${scfg.name} · ${scfg.theme}</div>
+          <div>当地菜场主打：${scfg.produce}</div>
+          <div>时令贴士：${scfg.tip}</div>
+        </div>
+        <div class="space-y-1">
+          <div><strong style="color:#2E322F;">• 食物性状：</strong>${cfg.texture}</div>
+          <div><strong style="color:#2E322F;">• 少油少盐：</strong>${cfg.oilSalt}</div>
+          <div><strong style="color:#2E322F;">• 一锅出秘诀：</strong>全家同锅少油少盐做，先盛出宝宝份滴几滴亚麻籽油/核桃油，爸妈再加盐和酱油翻炒出锅。</div>
+        </div>
+      `;
+    }
+
+    function renderMilkCard() {
+      const dayIdx = getActiveDayIdx();
+      const cfg = STAGES[state.stage];
+      const total = state.milkByDay[dayIdx] ?? cfg.defaultMilk;
+      document.getElementById('milkTotalText').textContent = total;
+      document.getElementById('milkBottomNote').textContent = cfg.milkNote;
+
+      const pill = document.getElementById('milkStatusPill');
+      if (total < cfg.milkRange[0]) {
+        pill.textContent = '略偏少';
+        pill.style.backgroundColor = '#FFF8E1';
+        pill.style.color = '#B7791F';
+      } else if (total > 600) {
+        pill.textContent = '偏多';
+        pill.style.backgroundColor = '#FDECEC';
+        pill.style.color = '#C53030';
+      } else {
+        pill.textContent = '刚刚好';
+        pill.style.backgroundColor = '#EAF5EE';
+        pill.style.color = '#2F7D4E';
+      }
+
+      // Split into 3 cute time slots proportional to total
+      const morning = Math.round((total * 0.4) / 10) * 10;
+      const afternoon = Math.round((total * 0.2) / 10) * 10;
+      const night = Math.max(0, total - morning - afternoon);
+
+      const slots = [
+        { time: '07:00', ml: morning, label: '起床奶' },
+        { time: '15:00', ml: afternoon, label: '午睡后奶' },
+        { time: '20:00', ml: night, label: '睡前奶' }
+      ];
+
+      document.getElementById('milkSlotsGrid').innerHTML = slots.map(s => `
+        <div class="soft-tile py-2.5 px-2 space-y-0.5">
+          <div class="text-xs" style="color:#8A8F8B;">${s.time}</div>
+          <div class="text-sm font-bold tabular-nums" style="color:#2E322F;">${s.ml}ml</div>
+          <div class="text-xs" style="color:#787D79;">${s.label}</div>
+        </div>
+      `).join('');
+    }
+
+    const RAINBOW_SPECTRUM = [
+      {
+        key: 'red', label: '红', name: '红能量', emoji: '🍅',
+        bg: '#FFEAE8', border: '#F5B5AE', text: '#C94A3F', dot: '#F07C72',
+        benefit: '番茄红素 · 护心与免疫力',
+        boost: '午/晚餐加几块熟番茄，或上午加餐吃 2 颗纵切草莓/红心火龙果',
+        keywords: ['番茄', '草莓', '红枣', '红扁豆', '火龙果', '圣女果', '彩椒', '西瓜']
+      },
+      {
+        key: 'orange', label: '橙', name: '橙能量', emoji: '🥕',
+        bg: '#FFF1E2', border: '#F6C694', text: '#C46D1B', dot: '#F49D52',
+        benefit: 'β-胡萝卜素 · 护眼与皮肤',
+        boost: '加几条蒸软胡萝卜/贝贝南瓜，或上午来几瓣甜橙/砂糖橘',
+        keywords: ['胡萝卜', '南瓜', '红薯', '蜜薯', '橙', '砂糖橘', '沃柑', '桃']
+      },
+      {
+        key: 'yellow', label: '黄', name: '黄能量', emoji: '🌽',
+        bg: '#FFF9DF', border: '#F2DC88', text: '#A87C10', dot: '#ECC442',
+        benefit: '叶黄素 · 健脾与活力碳水',
+        boost: '粥里加一把小米/玉米碴，或加餐吃半根熟香蕉/鹰嘴豆泥',
+        keywords: ['小米', '玉米', '香蕉', '黄豆', '鹰嘴豆', '土豆', '燕麦', '柠檬', '姜黄', '奇异果', '腰果']
+      },
+      {
+        key: 'green', label: '绿', name: '绿能量', emoji: '🥦',
+        bg: '#E8F7EE', border: '#A9DFBE', text: '#2B7A4B', dot: '#4BB375',
+        benefit: '叶酸 & 维K · 锁钙促生长',
+        boost: '饭菜里拌一点焯水菠菜/西兰花/芥兰碎，或加 1/4 个牛油果',
+        keywords: ['菠菜', '西兰花', '毛豆', '小白菜', '油菜', '芥兰', '芦笋', '春笋', '丝瓜', '西葫芦', '牛油果', '猕猴桃', '青豆', '海带', '裙带菜']
+      },
+      {
+        key: 'purple', label: '紫', name: '蓝紫能量', emoji: '🫐',
+        bg: '#F1ECFF', border: '#C9BAF8', text: '#6348B5', dot: '#8F7AE6',
+        benefit: '花青素 · 护脑与视力发育',
+        boost: '加餐加 5 颗压扁蓝莓、纵切四瓣葡萄，或早餐蒸一小块紫薯',
+        keywords: ['蓝莓', '紫薯', '葡萄', '桑葚']
+      },
+      {
+        key: 'white', label: '白', name: '白能量', emoji: '🧈',
+        bg: '#F4F5F7', border: '#D7DCE2', text: '#4C5663', dot: '#8B9BB0',
+        benefit: '优质植物蛋白 · 润肺健脾',
+        boost: '每餐搭配卤水北豆腐/冻豆腐/千张，或加蒸山药/白萝卜/雪梨',
+        keywords: ['豆腐', '豆干', '千张', '山药', '白萝卜', '莲藕', '大白菜', '娃娃菜', '冬瓜', '梨', '苹果', '口蘑', '白玉菇', '豆浆', '莲子']
+      },
+      {
+        key: 'black', label: '黑', name: '黑能量', emoji: '🫘',
+        bg: '#EFECE6', border: '#C9C2B5', text: '#4E473D', dot: '#6E655A',
+        benefit: '高钙补铁补碘 · 强健骨骼',
+        boost: '粥或饭上撒 1 小勺纯黑芝麻粉/酱，或加一点无盐海苔碎/黑木耳末',
+        keywords: ['黑芝麻', '黑木耳', '海苔', '紫菜', '香菇', '黑豆', '奇亚籽', '板栗']
+      }
+    ];
+
+    function renderRainbowEnergy() {
+      const dayIdx = getActiveDayIdx();
+      const plan = state.weekPlan[dayIdx];
+      const allIngNames = [];
+      ['breakfast', 'snackAM', 'lunch', 'snackPM', 'dinner'].forEach(slot => {
+        const r = findRecipe(slot, plan[slot]);
+        if (r) {
+          allIngNames.push(r.name);
+          (r.ingredients || []).forEach(i => allIngNames.push(i.name));
+        }
+      });
+      const joinedText = allIngNames.join(' ');
+
+      let litCount = 0;
+      const results = RAINBOW_SPECTRUM.map(c => {
+        const matched = c.keywords.filter(kw => joinedText.includes(kw));
+        const active = matched.length > 0;
+        if (active) litCount++;
+        return { ...c, active, matched };
+      });
+
+      const pct = Math.round((litCount / 7) * 100);
+      document.getElementById('rainbowCountText').textContent = `已点亮 ${litCount} / 7 色`;
+      document.getElementById('rainbowBarFill').style.width = `${pct}%`;
+
+      const orbsEl = document.getElementById('rainbowOrbsGrid');
+      orbsEl.innerHTML = results.map(c => `
+        <button type="button" class="rainbow-orb flex flex-col items-center gap-1 py-2 px-1 rounded-2xl transition cursor-pointer" data-key="${c.key}" style="background-color:${c.active ? c.bg : '#FAF8F3'}; border:1.5px ${c.active ? 'solid ' + c.border : 'dashed #DFD9CC'}; opacity:${c.active ? '1' : '0.68'};">
+          <span class="text-base leading-none">${c.emoji}</span>
+          <span class="text-xs font-bold leading-none" style="color:${c.active ? c.text : '#969B97'};">${c.label}</span>
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color:${c.active ? c.dot : '#D5CFC2'};"></span>
+        </button>
+      `).join('');
+
+      const tipBox = document.getElementById('rainbowTipText');
+      if (litCount === 7) {
+        tipBox.innerHTML = `<span style="color:#2F7D4E;">✨ 太棒啦！今天已经集齐满满 <strong>7 色彩虹植物能量</strong>，宝宝营养超丰富！</span>`;
+      } else {
+        const missing = results.filter(x => !x.active).map(x => x.name).join('、');
+        tipBox.innerHTML = `点击任意彩虹珠查看小贴士 · 今日还差 <strong>${missing}</strong> 即可集齐七彩能量`;
+      }
+
+      orbsEl.querySelectorAll('.rainbow-orb').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = results.find(x => x.key === btn.dataset.key);
+          if (!item) return;
+          if (item.active) {
+            tipBox.innerHTML = `<strong style="color:${item.text};">${item.emoji} ${item.name}已点亮！</strong>（含：${item.matched.slice(0, 3).join('、')}）· ${item.benefit}`;
+          } else {
+            tipBox.innerHTML = `<strong style="color:${item.text};">${item.emoji} 1分钟点亮${item.name}：</strong>${item.boost}（${item.benefit}）`;
+          }
+        });
+      });
+    }
+
+    function renderTodayMeals() {
+      const dayIdx = getActiveDayIdx();
+      const plan = state.weekPlan[dayIdx];
+      const scfg = SEASONS[state.season];
+
+      const slots = [
+        { key: 'breakfast', icon: '🌅', iconBg: '#FFEFE5', time: '07:30', label: '早餐', isMain: true },
+        { key: 'snackAM', icon: '🍓', iconBg: '#FDECF0', time: '09:45', label: '上午加餐 · 水果', isMain: false },
+        { key: 'lunch', icon: '🍚', iconBg: '#EAF6EE', time: '11:30', label: '午餐 · 一锅出', isMain: true },
+        { key: 'snackPM', icon: '🍌', iconBg: '#FFF7DC', time: '15:30', label: '午睡后加餐', isMain: false },
+        { key: 'dinner', icon: '🌙', iconBg: '#EFEAFE', time: '17:45', label: '晚餐 · 一锅出', isMain: true }
+      ];
+
+      const list = document.getElementById('todayMealsList');
+      list.innerHTML = slots.map(s => {
+        const r = findRecipe(s.key, plan[s.key]);
+        const n = r.nutrients || {};
+        const pVal = (n.protein || 0).toFixed(1);
+        const caVal = Math.round(n.calcium || 0);
+        const feVal = (n.iron || 0).toFixed(1);
+        const inSeason = isRecipeInSeason(r.id, state.season);
+
+        return `
+          <div class="warm-card meal-card p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0" style="background-color:${s.iconBg};">
+              ${s.icon}
+            </div>
+            <div class="flex-1 min-w-0 cursor-pointer meal-open-area" data-slot="${s.key}" data-id="${r.id}">
+              <div class="text-xs flex flex-wrap items-center gap-1.5" style="color:#8A8F8B;">
+                <span>${s.time} · ${s.label} · 约${r.time || '5分钟'}</span>
+                ${inSeason ? `<span class="season-pill">${scfg.short}时令</span>` : ''}
+              </div>
+              <div class="text-sm font-bold mt-0.5 leading-snug" style="color:#262A27;">
+                ${r.name}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <span class="nutrient-pill">蛋白 ${pVal}g</span>
+                <span class="nutrient-pill">钙 ${caVal}mg</span>
+                <span class="nutrient-pill">铁 ${feVal}mg</span>
+                ${r.needPrep ? `<span class="prep-pill">需提前准备</span>` : ''}
+              </div>
+              ${s.isMain
+                ? `<div class="text-xs mt-1.5" style="color:#3B8E5B;">点击看一家三口「一锅出」做法 ›</div>`
+                : `<div class="text-xs mt-1.5" style="color:#8A8F8B;">${r.safety}</div>`}
+            </div>
+            <button type="button" class="swap-btn swap-chip shrink-0 px-2.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-slot="${s.key}" title="换一道当季菜">
+              <span>🔄</span><span>换</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.swap-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const slot = btn.dataset.slot;
+          const pool = getSeasonalPool(slot, state.season);
+          const curId = state.weekPlan[dayIdx][slot];
+          const idx = pool.findIndex(x => x.id === curId);
+          const next = pool[(idx + 1) % pool.length];
+          state.weekPlan[dayIdx][slot] = next.id;
+          saveState();
+          renderAll();
+          showToast(`已换为：${next.name}`);
+        });
+      });
+
+      list.querySelectorAll('.meal-open-area').forEach(area => {
+        area.addEventListener('click', () => {
+          const slot = area.dataset.slot;
+          const id = area.dataset.id;
+          const r = findRecipe(slot, id);
+          if (r.steps) openRecipeModal(slot, id);
+          else openSnackModal(r);
+        });
+      });
+    }
+
+    function openRecipeModal(slot, id) {
+      const r = findRecipe(slot, id);
+      const modal = document.getElementById('recipeModal');
+      document.getElementById('modalMeta').textContent = `🌈 一家三口「一锅出」 · ${SEASONS[state.season].short}时令 · 约 ${r.time} ${state.noAllium ? '· 净素无五辛' : ''}`;
+      document.getElementById('modalTitle').textContent = r.name;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3 soft-tile space-y-1">
+            <div class="font-bold" style="color:#2F7D4E;">👶 宝宝份（少油少盐原味）</div>
+            <div style="color:#4A504C;">${r.babyPortion}</div>
+          </div>
+          <div class="p-3 soft-tile space-y-1">
+            <div class="font-bold" style="color:#2E322F;">👨‍👩‍👧 爸妈两大人份</div>
+            <div style="color:#4A504C;">${r.adultPortion}</div>
+          </div>
+        </div>
+
+        <div class="p-3 soft-tile space-y-1.5">
+          <div class="font-bold" style="color:#2E322F;">🧺 一家三口食材</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${r.ingredients.map(i => `<span class="px-2.5 py-1 rounded-full bg-white border border-[#EAE5D9]" style="color:#4A504C;">${i.name} <strong>${i.qty}</strong></span>`).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-sm" style="color:#2E322F;">🍳「一锅出」分步做法</div>
+          <ol class="space-y-2 list-decimal pl-5">
+            ${r.steps.map(st => {
+              const txt = formatText(st);
+              const isSplit = txt.includes('【宝宝先盛出】') || txt.includes('【大人再调味】');
+              return `<li class="${isSplit ? 'font-semibold text-[#2F7D4E]' : 'text-[#5C615D]'}">${txt}</li>`;
+            }).join('')}
+          </ol>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-[#FFF8E1] border border-[#F3D999] space-y-1">
+            <div class="font-bold" style="color:#B7791F;">⏰ 提前准备</div>
+            <div style="color:#7A5A1A;">${r.prepAhead}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#EAF5EE] border border-[#CDE6D6] space-y-1">
+            <div class="font-bold" style="color:#2F7D4E;">🛡️ 宝宝安全与性状</div>
+            <div style="color:#366349;">${r.babySafety}</div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openSnackModal(r) {
+      const modal = document.getElementById('recipeModal');
+      document.getElementById('modalMeta').textContent = `🍓 当季宝宝加餐 · 约 ${r.time || '5分钟'}`;
+      document.getElementById('modalTitle').textContent = r.name;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="p-3 soft-tile space-y-1">
+          <div class="font-bold" style="color:#2F7D4E;">✨ 营养搭配亮点</div>
+          <div style="color:#4A504C;">${r.note}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FFF8E1] border border-[#F3D999] space-y-1">
+          <div class="font-bold" style="color:#B7791F;">🛡️ 安全切法与食用提示</div>
+          <div style="color:#7A5A1A;">${r.safety}</div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderNutritionAndSupplements() {
+      const dayIdx = getActiveDayIdx();
+      const cfg = STAGES[state.stage];
+      const totals = calcDayNutrition(dayIdx);
+      const supp = state.supplementsByDay[dayIdx] || { b12: true, vitd: true, dha: true };
+
+      const rainbowBars = {
+        protein: 'linear-gradient(90deg, #F08A7E, #F2A572)',
+        calcium: 'linear-gradient(90deg, #F4B062, #F2CE63)',
+        iron: 'linear-gradient(90deg, #E8C553, #7CC47F)',
+        zinc: 'linear-gradient(90deg, #5BB87A, #4FB39C)',
+        b12: 'linear-gradient(90deg, #54B5D8, #729BE8)',
+        vitd: 'linear-gradient(90deg, #7C92E8, #A486E8)',
+        dha: 'linear-gradient(90deg, #A984E6, #E08AB8)',
+        iodine: 'linear-gradient(90deg, #E38EB4, #F0938B)'
+      };
+
+      let metCount = 0;
+      const entries = Object.entries(cfg.targets);
+      document.getElementById('nutrientsProgressList').innerHTML = entries.map(([key, meta]) => {
+        const val = totals[key] || 0;
+        const pct = Math.min(100, Math.round((val / meta.target) * 100));
+        if (pct >= 80) metCount++;
+        const barBg = pct >= 65 ? (rainbowBars[key] || '#3B8E5B') : '#E57373';
+        const disp = key === 'b12' ? val.toFixed(2) : Math.round(val * 10) / 10;
+
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2 text-xs">
+              <div class="min-w-0 truncate">
+                <span class="font-semibold" style="color:#2E322F;">${meta.name}</span>
+                <span class="ml-1.5" style="color:#8A8F8B;">${meta.sub}</span>
+              </div>
+              <span class="shrink-0 font-mono tabular-nums font-medium" style="color:#4A504C;">
+                ${disp} / ${meta.target}${meta.unit} · ${pct}%
+              </span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" style="width:${pct}%; background:${barBg};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const badge = document.getElementById('nutrBadge');
+      if (metCount === entries.length) {
+        badge.textContent = '✨ 营养很均衡';
+        badge.style.backgroundColor = '#EAF5EE';
+        badge.style.color = '#2F7D4E';
+      } else {
+        badge.textContent = `达标 ${metCount}/${entries.length} 项`;
+        badge.style.backgroundColor = '#FFF8E1';
+        badge.style.color = '#B7791F';
+      }
+
+      document.getElementById('oilSaltFooterNote').textContent =
+        `全天烹调用油建议 ${cfg.oilRange}，加盐建议 ${cfg.saltRange}（尽量原味）。宝宝吃得少时，可在粥/面里加 ½ 勺核桃油或亚麻籽油轻松补足能量与 Omega-3。`;
+
+      // Supplements Checklist
+      document.getElementById('suppDayHint').textContent = `${WEEK_ORDER[dayIdx]} · 勾选即计入上方营养`;
+      const suppItems = [
+        { key: 'b12', name: '维生素 B12（儿童滴剂 / 强化营养酵母）', desc: '纯素宝宝核心刚需，支持神经与造血发育' },
+        { key: 'vitd', name: '维生素 D3 滴剂（400–600 IU）', desc: '促进骨骼钙吸收，冬天日照少更别漏' },
+        { key: 'dha', name: '海藻油 DHA（纯素 Omega-3）', desc: '支持 1–3 岁大脑与视网膜黄金发育' }
+      ];
+
+      document.getElementById('supplementsList').innerHTML = suppItems.map(item => `
+        <label class="flex items-start gap-2.5 p-2.5 soft-tile cursor-pointer">
+          <input type="checkbox" class="supp-cb mt-0.5 accent-[#3B8E5B]" data-key="${item.key}" ${supp[item.key] ? 'checked' : ''} />
+          <div class="text-xs space-y-0.5">
+            <div class="font-semibold" style="color:#2E322F;">${item.name}</div>
+            <div style="color:#787D79;">${item.desc}</div>
+          </div>
+        </label>
+      `).join('');
+
+      document.querySelectorAll('.supp-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.supplementsByDay[dayIdx][cb.dataset.key] = cb.checked;
+          saveState();
+          renderNutritionAndSupplements();
+        });
+      });
+    }
+
+    function renderWeekTab() {
+      const scfg = SEASONS[state.season];
+      document.getElementById('weekSeasonSub').textContent = `${scfg.name} · 点击任意一天可跳转到当天详情`;
+      const curIdx = getActiveDayIdx();
+
+      document.getElementById('weekCardsList').innerHTML = state.weekPlan.map((day, idx) => {
+        const b = findRecipe('breakfast', day.breakfast);
+        const l = findRecipe('lunch', day.lunch);
+        const d = findRecipe('dinner', day.dinner);
+        const sa = findRecipe('snackAM', day.snackAM);
+        const isCurrent = idx === curIdx;
+        return `
+          <div class="warm-card p-3.5 space-y-2 cursor-pointer week-day-card ${isCurrent ? 'ring-2 ring-[#3B8E5B]/40' : ''}" data-idx="${idx}">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold" style="color:#2E322F;">${WEEK_ORDER[idx]} ${isCurrent ? '<span class="season-pill ml-1">当前查看</span>' : ''}</span>
+              <span class="text-xs" style="color:#3B8E5B;">查看详情 ›</span>
+            </div>
+            <div class="space-y-1 text-xs" style="color:#5C615D;">
+              <div>🌅 <strong>早：</strong>${b.name}</div>
+              <div>🍓 <strong>果：</strong>${sa.name}</div>
+              <div>🍚 <strong>午：</strong>${l.name}</div>
+              <div>🌙 <strong>晚：</strong>${d.name}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.week-day-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const targetIdx = Number(card.dataset.idx);
+          const cur = getActiveDayIdx();
+          const diff = targetIdx - cur;
+          const [y, m, d] = state.selectedDate.split('-').map(Number);
+          const dt = new Date(y, m - 1, d + diff);
+          state.selectedDate = formatDateISO(dt);
+          state.activeTab = 'today';
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function buildShoppingMap() {
+      const categories = {
+        '豆制品与植物蛋白': new Map(),
+        '新鲜蔬菜（当季）': new Map(),
+        '应季水果': new Map(),
+        '主食与杂粮': new Map(),
+        '坚果种子与干货': new Map(),
+        '纯素常备营养调料': new Map(),
+        '手动补充': new Map()
+      };
+      categories['纯素常备营养调料'].set('亚麻籽油 / 核桃油（冷榨）', ['常备 1 瓶']);
+      categories['纯素常备营养调料'].set('B12 强化营养酵母', ['常备 1 罐']);
+
+      state.weekPlan.forEach(day => {
+        ['breakfast', 'snackAM', 'lunch', 'snackPM', 'dinner'].forEach(slot => {
+          const r = findRecipe(slot, day[slot]);
+          if (!r || !r.ingredients) return;
+          r.ingredients.forEach(ing => {
+            const cat = ing.cat === '新鲜蔬菜' ? '新鲜蔬菜（当季）' : (categories[ing.cat] ? ing.cat : '纯素常备营养调料');
+            if (!categories[cat].has(ing.name)) categories[cat].set(ing.name, []);
+            categories[cat].get(ing.name).push(ing.qty);
+          });
+        });
+      });
+      state.customItems.forEach(ci => categories['手动补充'].set(ci, ['自添']));
+      return categories;
+    }
+
+    function renderShoppingTab() {
+      const map = buildShoppingMap();
+      let total = 0, checked = 0;
+      const parts = [];
+      Object.entries(map).forEach(([cat, itemMap]) => {
+        if (itemMap.size === 0) return;
+        const rows = [];
+        itemMap.forEach((qtys, name) => {
+          const key = `${cat}::${name}`;
+          const isC = !!state.shoppingChecked[key];
+          total++;
+          if (isC) checked++;
+          const qLabel = qtys.length > 1 ? `用到 ${qtys.length} 次（如 ${qtys[0]}）` : qtys[0];
+          rows.push(`
+            <label class="flex items-center justify-between gap-2 py-2 border-b border-[#F2EFE6] last:border-b-0 cursor-pointer text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <input type="checkbox" class="shop-cb accent-[#3B8E5B]" data-key="${key}" ${isC ? 'checked' : ''} />
+                <span class="${isC ? 'line-through opacity-50' : ''} truncate" style="color:#2E322F;">${name}</span>
+              </div>
+              <span class="shrink-0" style="color:#8A8F8B;">${qLabel}</span>
+            </label>
+          `);
+        });
+        parts.push(`
+          <div class="warm-card p-4">
+            <h3 class="text-xs font-bold mb-1.5" style="color:#2F7D4E;">${cat}（${itemMap.size} 项）</h3>
+            <div>${rows.join('')}</div>
+          </div>
+        `);
+      });
+      document.getElementById('shoppingStats').textContent = `${SEASONS[state.season].short}时令 · 共 ${total} 项，已买 ${checked} 项`;
+      document.getElementById('shoppingCategories').innerHTML = parts.join('');
+      document.querySelectorAll('.shop-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.shoppingChecked[cb.dataset.key] = cb.checked;
+          saveState();
+          renderShoppingTab();
+        });
+      });
+    }
+
+    function renderPrepTab() {
+      const tomorrowIdx = (getActiveDayIdx() + 1) % 7;
+      const tPlan = state.weekPlan[tomorrowIdx];
+      document.getElementById('tomorrowPrepHints').innerHTML = ['breakfast', 'lunch', 'dinner'].map(slot => {
+        const r = findRecipe(slot, tPlan[slot]);
+        const sName = slot === 'breakfast' ? '明日早餐' : (slot === 'lunch' ? '明日午餐' : '明日晚餐');
+        return `<div class="p-2.5 soft-tile"><strong style="color:#2E322F;">${sName}（${r.name}）：</strong><span style="color:#5C615D;">${r.prepAhead}</span></div>`;
+      }).join('');
+
+      document.getElementById('weekendPrepList').innerHTML = WEEKEND_PREP.map(item => {
+        const c = !!state.prepChecked[item.id];
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 soft-tile cursor-pointer text-xs">
+            <input type="checkbox" class="prep-cb mt-0.5 accent-[#3B8E5B]" data-id="${item.id}" ${c ? 'checked' : ''} />
+            <div class="${c ? 'line-through opacity-50' : ''} space-y-0.5">
+              <div class="font-semibold" style="color:#2E322F;">${item.title}</div>
+              <div style="color:#787D79;">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.prep-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.prepChecked[cb.dataset.id] = cb.checked;
+          saveState();
+          renderPrepTab();
+        });
+      });
+
+      document.getElementById('dailyRhythmList').innerHTML = DAILY_RHYTHM.map(r => `
+        <div class="p-2.5 soft-tile text-xs space-y-0.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold" style="color:#2E322F;">${r.title}</span>
+            <span class="font-mono font-medium" style="color:#3B8E5B;">${r.time}</span>
+          </div>
+          <div style="color:#787D79;">${r.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderGuideTab() {
+      document.getElementById('guideCards').innerHTML = GUIDE_CARDS.map(card => `
+        <div class="warm-card p-4 space-y-2">
+          <h2 class="text-sm font-bold" style="color:#2E322F;">${card.title}</h2>
+          <ul class="space-y-1.5 list-disc pl-4 text-xs" style="color:#5C615D;">
+            ${card.items.map(it => `<li>${it}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderDateAndTips();
+      renderMilkCard();
+      renderRainbowEnergy();
+      renderTodayMeals();
+      renderNutritionAndSupplements();
+      renderWeekTab();
+      renderShoppingTab();
+      renderPrepTab();
+      renderGuideTab();
+    }
+
+    // ===========================
+    // 6. EVENT LISTENERS
+    // ===========================
+    document.getElementById('toggleSettingsBtn').addEventListener('click', () => {
+      document.getElementById('settingsPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('tipsToggleBtn').addEventListener('click', () => {
+      state.tipsOpen = !state.tipsOpen;
+      saveState();
+      renderDateAndTips();
+    });
+
+    document.getElementById('birthDateInput').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.birthDate = e.target.value;
+      const info = getAgeInfo(state.selectedDate);
+      const newStage = deriveStageKey(info.totalMonths);
+      if (newStage !== state.stage) {
+        state.stage = newStage;
+        const def = STAGES[state.stage].defaultMilk;
+        state.milkByDay = WEEK_ORDER.map(() => def);
+      }
+      saveState();
+      renderAll();
+      showToast(`🎂 已保存宝宝生日！当前 ${info.fullText}（${info.totalMonths}月龄）`);
+    });
+
+    document.getElementById('seasonSelect').addEventListener('change', (e) => {
+      state.season = e.target.value;
+      state.weekPlan = getDefaultWeekPlan(state.season);
+      state.shoppingChecked = {};
+      saveState();
+      renderAll();
+      showToast(`已切换为${SEASONS[state.season].short}时令菜单！`);
+    });
+
+    document.getElementById('noAlliumBtn').addEventListener('click', () => {
+      state.noAllium = !state.noAllium;
+      saveState();
+      renderAll();
+      showToast(state.noAllium ? '已开启净素无五辛（不含葱姜蒜）' : '已关闭净素无五辛');
+    });
+
+    document.querySelectorAll('.nav-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        renderHeader();
+      });
+    });
+
+    function shiftDate(days) {
+      const [y, m, d] = state.selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      state.selectedDate = formatDateISO(dt);
+      state.stage = getCurrentStageKey();
+      saveState();
+      renderAll();
+    }
+
+    document.getElementById('prevDayBtn').addEventListener('click', () => shiftDate(-1));
+    document.getElementById('nextDayBtn').addEventListener('click', () => shiftDate(1));
+    document.getElementById('datePicker').addEventListener('change', (e) => {
+      if (e.target.value) {
+        state.selectedDate = e.target.value;
+        state.stage = getCurrentStageKey();
+        saveState();
+        renderAll();
+      }
+    });
+
+    document.getElementById('milkMinusBtn').addEventListener('click', () => {
+      const idx = getActiveDayIdx();
+      state.milkByDay[idx] = Math.max(0, (state.milkByDay[idx] || 0) - 50);
+      saveState();
+      renderMilkCard();
+      renderNutritionAndSupplements();
+    });
+
+    document.getElementById('milkPlusBtn').addEventListener('click', () => {
+      const idx = getActiveDayIdx();
+      state.milkByDay[idx] = Math.min(900, (state.milkByDay[idx] || 0) + 50);
+      saveState();
+      renderMilkCard();
+      renderNutritionAndSupplements();
+    });
+
+    document.getElementById('shuffleWeekBtn').addEventListener('click', () => {
+      function shuffled(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      const bs = shuffled(getSeasonalPool('breakfast', state.season));
+      const ls = shuffled(getSeasonalPool('lunch', state.season));
+      const ds = shuffled(getSeasonalPool('dinner', state.season));
+      const sas = shuffled(getSeasonalPool('snackAM', state.season));
+      const sps = shuffled(getSeasonalPool('snackPM', state.season));
+      state.weekPlan = WEEK_ORDER.map((_, i) => ({
+        breakfast: bs[i % bs.length].id,
+        snackAM: sas[i % sas.length].id,
+        lunch: ls[i % ls.length].id,
+        snackPM: sps[i % sps.length].id,
+        dinner: ds[i % ds.length].id
+      }));
+      saveState();
+      renderAll();
+      showToast(`已按${SEASONS[state.season].short}时令重排本周菜单！`);
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      const m = document.getElementById('recipeModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+    document.getElementById('recipeModal').addEventListener('click', (e) => {
+      if (e.target.id === 'recipeModal') {
+        e.target.classList.add('hidden');
+        e.target.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('resetPrepBtn').addEventListener('click', () => {
+      state.prepChecked = {};
+      saveState();
+      renderPrepTab();
+      showToast('已重置周末备菜勾选');
+    });
+
+    document.getElementById('clearCheckedBtn').addEventListener('click', () => {
+      state.shoppingChecked = {};
+      saveState();
+      renderShoppingTab();
+      showToast('已重置买菜勾选');
+    });
+
+    document.getElementById('addCustomItemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('customItemInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.customItems.push(val);
+      input.value = '';
+      saveState();
+      renderShoppingTab();
+      showToast(`已添加：${val}`);
+    });
+
+    document.getElementById('copyShoppingBtn').addEventListener('click', () => {
+      const map = buildShoppingMap();
+      const ageInfo = getAgeInfo(state.selectedDate);
+      const lines = [`【🌱 素宝食光 · ${SEASONS[state.season].name}买菜清单（${ageInfo.fullText}）】`];
+      Object.entries(map).forEach(([cat, itemMap]) => {
+        if (itemMap.size === 0) return;
+        lines.push(`\n■ ${cat}`);
+        itemMap.forEach((qtys, name) => {
+          const key = `${cat}::${name}`;
+          const mark = state.shoppingChecked[key] ? '✓' : '□';
+          lines.push(`  ${mark} ${name}（${qtys.length > 1 ? `用到${qtys.length}次` : qtys[0]}）`);
+        });
+      });
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已复制清单，可直接发到微信群！')).catch(() => showToast('复制完成'));
+      } else {
+        showToast('清单已生成');
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
