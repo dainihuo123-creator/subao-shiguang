@@ -1,4 +1,4 @@
-/* 素宝食光 · 陪玩编织 + 儿歌白噪音 + 成长走7 模块（共享宝宝实时月龄） */
+/* 新庐素养宝宝照料中心 · 陪玩编织 + 真人儿歌与白噪音 + 成长走7 模块（共享宝宝实时月龄） */
 (function () {
   // ===== 1. 0-3岁 发育阶段基础代码 =====
   const DEV_STAGES = [
@@ -54,7 +54,7 @@
     { id: "d3", cat: "dad", minM: 14, maxM: 36, title: "小动物模仿秀+追逐", item: "零道具（配合客厅空地）", body: "全身大肌群·想象模仿", prin: "先跟后带 + 三拍", steps: ["爸爸先夸张示范小企鹅摇摆走、小青蛙蹲跳、大象甩长鼻子。", "问她“宝宝想变什么小动物呀？”，只要她动一下，爸爸立刻全情学她。", "轮流当“小猫”慢走、“大灰熊”慢追，跑两步就轻轻抱起来咯吱一下。"], script: "“大象甩鼻子咯——哗！哇，宝宝这只小企鹅摇得比爸爸还像！”" },
     { id: "d4", cat: "dad", minM: 12, maxM: 36, title: "客厅滚球踢球赛", item: "1个轻软皮球（或大纸团）", body: "下肢踢球·手眼接应", prin: "三拍闭环原理", steps: ["爸爸和宝宝面对面分开坐地上，双腿张开围成小门，互相来回滚球。", "熟练后站起来把球放她脚边，鼓励她迈步把球往前踢向爸爸。", "爸爸故意扑空做出夸张动作，让她哈哈大笑、更有成就感。"], script: "“爸爸把球滚过去咯——接住！现在轮到宝宝踢一脚，哇！射门啦！”" },
     { id: "d5", cat: "dad", minM: 14, maxM: 36, title: "纸箱神秘隧道+躲猫猫", item: "大快递箱/餐桌底下空间", body: "钻爬空间感·方位认知", prin: "反差原理（藏→现）", steps: ["把纸箱两端打开做成隧道，或利用安全的餐桌下方铺垫子当“秘密基地”。", "宝宝钻进去时，爸爸轻敲纸箱外面问“咚咚咚，里面住着小兔子吗？”。", "她探出头时爸爸立刻惊喜拍手，再换爸爸把头探进去逗她。"], script: "“咚咚咚，请问小公主在家吗？哇！探出小脑袋啦！”" },
-    { id: "d6", cat: "dad", minM: 12, maxM: 36, title: "儿歌律动亲子舞", item: "内置「互动儿歌盒」", body: "节奏协调·听指令指认", prin: "三拍闭环 + 镜像", steps: ["直接点击下方按钮打开《小手拍拍》或《头肩膝拍》，调到 0.8x 或 1.0x 节奏。", "爸爸面对宝宝坐好，照着屏幕上的动作提示夸张做示范。", "哪怕她只跟着拍两下手，也立刻大声肯定，气氛最容易热起来。"], script: "“小手拍拍，小手拍拍——手心藏起来！咦，藏哪儿啦？变出来！”", linkAudio: "song:0" }
+    { id: "d6", cat: "dad", minM: 12, maxM: 36, title: "儿歌律动亲子舞", item: "内置「真人互动儿歌」", body: "节奏协调·听指令指认", prin: "三拍闭环 + 镜像", steps: ["直接点击下方按钮打开《小手拍拍》或《头肩膝拍》真人童声版。", "爸爸面对宝宝坐好，照着屏幕上的动作提示夸张做示范。", "哪怕她只跟着拍两下手，也立刻大声肯定，气氛最容易热起来。"], script: "“小手拍拍，小手拍拍——手心藏起来！咦，藏哪儿啦？变出来！”", linkAudio: "song:0" }
   ];
 
   // ===== 3. 陪玩与成长状态 =====
@@ -65,6 +65,7 @@
     slotPicks: {},
     doneSlots: {},
     customSlots: {},
+    customAudioUrls: {},
     sevenLit: [false, false, false, false, false, false, false],
     geneCount: 0,
     logs: []
@@ -589,105 +590,65 @@
     });
   }
 
-  // --- 8 首经典儿歌 ---
-  const NOTE_FREQ = { "R": 0, "G3": 196.00, "A3": 220.00, "B3": 246.94, "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23, "G4": 392.00, "A4": 440.00, "B4": 493.88, "C5": 523.25, "D5": 587.33, "E5": 659.25 };
+  // --- 8 首经典儿歌（真人演唱直达 + 原生音频播放器） ---
   const SONGS = [
-    { title: "小手拍拍", sub: "肢体指认 · 1岁半~3岁最爱", bpm: 108, lines: [
-      { text: "小手拍拍，小手拍拍", action: "👏 面对宝宝坐好，微笑带着她一起拍拍小手", notes: [["G4",0.5],["E4",0.5],["G4",0.5],["E4",0.5],["G4",0.5],["E4",0.5],["G4",1]] },
-      { text: "手指伸出来，手指伸出来", action: "☝️ 伸出食指摇一摇，邀请她伸出小指头碰碰你的手指", notes: [["A4",0.5],["G4",0.5],["E4",0.5],["D4",0.5],["C4",0.5],["D4",0.5],["E4",1]] },
-      { text: "眼睛在哪里？眼睛在这里！", action: "👀 先做找东西的表情，然后轻轻指指自己的眼睛和她的眼睛", notes: [["G4",0.5],["G4",0.5],["E4",0.5],["G4",0.5],["A4",0.5],["G4",0.5],["E4",1]] },
-      { text: "用手指出来，拍拍手呀真棒！", action: "🎉 夸张鼓掌赞美她，顺手抱一下再来一遍（可换鼻子/耳朵）", notes: [["D4",0.5],["E4",0.5],["D4",0.5],["C4",0.5],["D4",0.5],["E4",0.5],["C4",1]] }
+    { title: "小手拍拍", sub: "肢体指认 · 1岁半~3岁最爱", lines: [
+      { text: "小手拍拍，小手拍拍", action: "👏 面对宝宝坐好，微笑带着她一起拍拍小手" },
+      { text: "手指伸出来，手指伸出来", action: "☝️ 伸出食指摇一摇，邀请她伸出小指头碰碰你的手指" },
+      { text: "眼睛在哪里？眼睛在这里！", action: "👀 先做找东西的表情，然后轻轻指指自己的眼睛和她的眼睛" },
+      { text: "用手指出来，拍拍手呀真棒！", action: "🎉 夸张鼓掌赞美她，顺手抱一下再来一遍（可换鼻子/耳朵）" }
     ]},
-    { title: "小星星", sub: "温柔摇摆 · 指尖闪烁", bpm: 100, lines: [
-      { text: "一闪一闪亮晶晶", action: "✨ 双手举高张开五指，一开一合做小星星闪烁动作", notes: [["C4",1],["C4",1],["G4",1],["G4",1],["A4",1],["A4",1],["G4",2]] },
-      { text: "满天都是小星星", action: "🌌 手臂在头顶画个大圆圈，带宝宝一起左右轻轻摇摆", notes: [["F4",1],["F4",1],["E4",1],["E4",1],["D4",1],["D4",1],["C4",2]] },
-      { text: "挂在天上放光明", action: "👆 一起指向天花板，用温柔明亮的语气唱歌", notes: [["G4",1],["G4",1],["F4",1],["F4",1],["E4",1],["E4",1],["D4",2]] },
-      { text: "好像许多小眼睛", action: "😉 眨眨眼睛逗宝宝笑，最后轻轻抱一抱", notes: [["G4",1],["G4",1],["F4",1],["F4",1],["E4",1],["E4",1],["D4",2]] }
+    { title: "小星星", sub: "温柔摇摆 · 指尖闪烁", lines: [
+      { text: "一闪一闪亮晶晶", action: "✨ 双手举高张开五指，一开一合做小星星闪烁动作" },
+      { text: "满天都是小星星", action: "🌌 手臂在头顶画个大圆圈，带宝宝一起左右轻轻摇摆" },
+      { text: "挂在天上放光明", action: "👆 一起指向天花板，用温柔明亮的语气唱歌" },
+      { text: "好像许多小眼睛", action: "😉 眨眨眼睛逗宝宝笑，最后轻轻抱一抱" }
     ]},
-    { title: "两只老虎", sub: "滑稽反差 · 跑跳最欢快", bpm: 116, lines: [
-      { text: "两只老虎，两只老虎", action: "🐯 双手举在脸颊旁做老虎爪子，左右摇晃", notes: [["C4",1],["D4",1],["E4",1],["C4",1],["C4",1],["D4",1],["E4",1],["C4",1]] },
-      { text: "跑得快，跑得快", action: "🏃 原地快速小碎步踏步，逗她跟着跑起来", notes: [["E4",1],["F4",1],["G4",2],["E4",1],["F4",1],["G4",2]] },
-      { text: "一只没有耳朵，一只没有尾巴", action: "🙈 夸张捂住耳朵，再摸摸屁股后面装作找尾巴", notes: [["G4",0.5],["A4",0.5],["G4",0.5],["F4",0.5],["E4",1],["C4",1],["G4",0.5],["A4",0.5],["G4",0.5],["F4",0.5],["E4",1],["C4",1]] },
-      { text: "真奇怪，真奇怪！", action: "🤪 双手摊开耸耸肩做鬼脸，宝宝大概率笑出声", notes: [["C4",1],["G3",1],["C4",2],["C4",1],["G3",1],["C4",2]] }
+    { title: "两只老虎", sub: "滑稽反差 · 跑跳最欢快", lines: [
+      { text: "两只老虎，两只老虎", action: "🐯 双手举在脸颊旁做老虎爪子，左右摇晃" },
+      { text: "跑得快，跑得快", action: "🏃 原地快速小碎步踏步，逗她跟着跑起来" },
+      { text: "一只没有耳朵，一只没有尾巴", action: "🙈 夸张捂住耳朵，再摸摸屁股后面装作找尾巴" },
+      { text: "真奇怪，真奇怪！", action: "🤪 双手摊开耸耸肩做鬼脸，宝宝大概率笑出声" }
     ]},
-    { title: "头肩膝拍", sub: "大运动+全身部位认识", bpm: 102, lines: [
-      { text: "摸摸头，拍拍肩", action: "🙆 双手依次摸摸头顶、拍拍肩膀，动作大一点方便她学", notes: [["C4",1],["E4",1],["G4",1],["G4",1],["A4",1],["G4",1],["E4",2]] },
-      { text: "蹲下来，摸膝盖", action: "🦵 带着宝宝屈膝蹲下拍拍膝盖，锻炼下肢控制力", notes: [["F4",1],["F4",1],["E4",1],["E4",1],["D4",1],["D4",1],["C4",2]] },
-      { text: "小肚子，转个圈", action: "🌀 轻轻拍拍小肚子，拉着她的小手原地转半个圈", notes: [["G4",1],["G4",1],["E4",1],["C4",1],["D4",1],["E4",1],["G4",2]] },
-      { text: "小脚丫，蹦一蹦！", action: "🦘 扶着她腋下或拉着双手一起向上轻轻蹦一下", notes: [["A4",1],["G4",1],["F4",1],["E4",1],["D4",1],["E4",1],["C4",2]] }
+    { title: "头肩膝拍", sub: "大运动+全身部位认识", lines: [
+      { text: "摸摸头，拍拍肩", action: "🙆 双手依次摸摸头顶、拍拍肩膀，动作大一点方便她学" },
+      { text: "蹲下来，摸膝盖", action: "🦵 带着宝宝屈膝蹲下拍拍膝盖，锻炼下肢控制力" },
+      { text: "小肚子，转个圈", action: "🌀 轻轻拍拍小肚子，拉着她的小手原地转半个圈" },
+      { text: "小脚丫，蹦一蹦！", action: "🦘 扶着她腋下或拉着双手一起向上轻轻蹦一下" }
     ]},
-    { title: "摇篮曲", sub: "睡前降噪 · 轻拍哄睡", bpm: 74, lines: [
-      { text: "月儿明，风儿静", action: "🌙 声音放极轻，怀抱宝宝或轻拍后背，节奏随旋律放慢", notes: [["E4",0.5],["E4",0.5],["G4",1.5],["E4",0.5],["E4",1],["G4",2]] },
-      { text: "树叶儿遮窗棂啊", action: "🍃 轻抚宝宝眉心或额头，帮面部肌肉松弛下来", notes: [["E4",0.5],["G4",0.5],["C5",1],["B4",1],["A4",1.5],["A4",0.5],["G4",2]] },
-      { text: "宝宝安心睡梦香", action: "😴 保持平稳深呼吸，用自己松弛的体感感染宝宝", notes: [["D4",0.5],["E4",0.5],["F4",1],["D4",1],["D4",0.5],["E4",0.5],["F4",2]] },
-      { text: "安稳睡到天亮咯", action: "✨ 旋律渐缓，可叠加「子宫暖流」白噪音进入深睡", notes: [["D4",0.5],["F4",0.5],["B4",0.5],["A4",0.5],["G4",1],["B4",1],["C5",2]] }
+    { title: "摇篮曲", sub: "睡前降噪 · 轻拍哄睡", lines: [
+      { text: "月儿明，风儿静", action: "🌙 声音放极轻，怀抱宝宝或轻拍后背，节奏随旋律放慢" },
+      { text: "树叶儿遮窗棂啊", action: "🍃 轻抚宝宝眉心或额头，帮面部肌肉松弛下来" },
+      { text: "宝宝安心睡梦香", action: "😴 保持平稳深呼吸，用自己松弛的体感感染宝宝" },
+      { text: "安稳睡到天亮咯", action: "✨ 旋律渐缓，可叠加「子宫暖流」白噪音进入深睡" }
     ]},
-    { title: "找朋友", sub: "社交礼仪 · 握手抱抱", bpm: 112, lines: [
-      { text: "找呀找呀找朋友", action: "🔍 手搭凉棚做四处张望寻找的样子，绕着宝宝走一圈", notes: [["G4",0.5],["A4",0.5],["G4",0.5],["E4",0.5],["G4",0.5],["A4",0.5],["G4",1]] },
-      { text: "找到一个好朋友", action: "🤩 突然停在宝宝面前惊喜地指着她微笑", notes: [["G4",0.5],["A4",0.5],["G4",0.5],["E4",0.5],["D4",0.5],["E4",0.5],["C4",1]] },
-      { text: "敬个礼呀，握握手", action: "🤝 示范鞠个小躬，再伸手和她的小手轻轻摇一摇", notes: [["E4",0.5],["E4",0.5],["G4",1],["E4",0.5],["E4",0.5],["G4",1]] },
-      { text: "你是我的好朋友！", action: "🤗 张开双臂给宝宝一个大大的温暖拥抱", notes: [["A4",0.5],["G4",0.5],["E4",0.5],["D4",0.5],["C4",0.5],["D4",0.5],["C4",1]] }
+    { title: "找朋友", sub: "社交礼仪 · 握手抱抱", lines: [
+      { text: "找呀找呀找朋友", action: "🔍 手搭凉棚做四处张望寻找的样子，绕着宝宝走一圈" },
+      { text: "找到一个好朋友", action: "🤩 突然停在宝宝面前惊喜地指着她微笑" },
+      { text: "敬个礼呀，握握手", action: "🤝 示范鞠个小躬，再伸手和她的小手轻轻摇一摇" },
+      { text: "你是我的好朋友！", action: "🤗 张开双臂给宝宝一个大大的温暖拥抱" }
     ]},
-    { title: "拔萝卜", sub: "拉扯力道 · 本体觉游戏", bpm: 110, lines: [
-      { text: "拔萝卜，拔萝卜", action: "🥕 爸爸坐地上当大萝卜，让宝宝拉着你的手往后拔", notes: [["E4",0.5],["G4",0.5],["E4",1],["E4",0.5],["G4",0.5],["E4",1]] },
-      { text: "嘿哟嘿哟拔萝卜", action: "💪 稍微给一点点安全阻力，喊着号子前后晃动", notes: [["G4",0.5],["A4",0.5],["G4",0.5],["E4",0.5],["D4",0.5],["E4",0.5],["C4",1]] },
-      { text: "嘿哟嘿哟拔不动", action: "😅 故意歪着脑袋装作纹丝不动，激发她再使点劲", notes: [["G4",0.5],["A4",0.5],["G4",0.5],["E4",0.5],["D4",0.5],["D4",0.5],["G4",1]] },
-      { text: "哇——拔出来啦！", action: "🎉 突然顺着她的力道轻轻一倒，夸张大喊拔出来咯", notes: [["C5",1],["A4",0.5],["G4",0.5],["E4",0.5],["D4",0.5],["C4",2]] }
+    { title: "拔萝卜", sub: "拉扯力道 · 本体觉游戏", lines: [
+      { text: "拔萝卜，拔萝卜", action: "🥕 爸爸坐地上当大萝卜，让宝宝拉着你的手往后拔" },
+      { text: "嘿哟嘿哟拔萝卜", action: "💪 稍微给一点点安全阻力，喊着号子前后晃动" },
+      { text: "嘿哟嘿哟拔不动", action: "😅 故意歪着脑袋装作纹丝不动，激发她再使点劲" },
+      { text: "哇——拔出来啦！", action: "🎉 突然顺着她的力道轻轻一倒，夸张大喊拔出来咯" }
     ]},
-    { title: "数鸭子", sub: "手指数数 · 语言节奏", bpm: 112, lines: [
-      { text: "门前大桥下，游过一群鸭", action: "🦆 双手在身前做小鸭子游泳划水的动作", notes: [["G4",0.5],["E4",0.5],["G4",0.5],["A4",0.5],["G4",1],["E4",0.5],["D4",0.5],["C4",1]] },
-      { text: "快来快来数一数，二四六七八", action: "🖐️ 伸出手指一根根慢慢点给宝宝看，鼓励她跟读数字", notes: [["C4",0.5],["D4",0.5],["E4",0.5],["G4",0.5],["E4",1],["D4",0.5],["E4",0.5],["G4",1]] },
-      { text: "嘎嘎嘎嘎，真呀真多呀", action: "🐤 双手一开一合模仿鸭子扁嘴巴“嘎嘎叫”", notes: [["A4",0.5],["G4",0.5],["E4",0.5],["G4",0.5],["A4",0.5],["G4",0.5],["E4",1]] },
-      { text: "数不清到底多少鸭", action: "😄 挠挠头笑着摇摇头，和宝宝一起拍手收尾", notes: [["D4",0.5],["E4",0.5],["D4",0.5],["C4",0.5],["D4",0.5],["E4",0.5],["C4",1]] }
+    { title: "数鸭子", sub: "手指数数 · 语言节奏", lines: [
+      { text: "门前大桥下，游过一群鸭", action: "🦆 双手在身前做小鸭子游泳划水的动作" },
+      { text: "快来快来数一数，二四六七八", action: "🖐️ 伸出手指一根根慢慢点给宝宝看，鼓励她跟读数字" },
+      { text: "嘎嘎嘎嘎，真呀真多呀", action: "🐤 双手一开一合模仿鸭子扁嘴巴“嘎嘎叫”" },
+      { text: "数不清到底多少鸭", action: "😄 挠挠头笑着摇摇头，和宝宝一起拍手收尾" }
     ]}
   ];
 
-  let curSongIdx = 0, songSpeed = 1, songTone = "musicbox", songPlaying = false, songTimers = [];
+  let curSongIdx = 0, songPlaying = false;
+  const localBlobUrls = {};
 
-  function playNote(freq, durSec, tone) {
-    if (!freq || !audioCtx) return;
-    if (audioCtx.state !== "running") {
-      try { audioCtx.resume(); } catch (e) {}
-    }
-    const now = audioCtx.currentTime + 0.01;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    if (tone === "musicbox") {
-      osc.type = "sine";
-      // 加一点高八度泛音，手机小扬声器听起来更清脆响亮
-      const osc2 = audioCtx.createOscillator();
-      const g2 = audioCtx.createGain();
-      osc2.type = "sine";
-      osc2.frequency.setValueAtTime(freq * 2, now);
-      g2.gain.setValueAtTime(0.001, now);
-      g2.gain.linearRampToValueAtTime(0.18, now + 0.012);
-      g2.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.22, durSec * 0.9));
-      osc2.connect(g2); g2.connect(audioCtx.destination);
-      osc2.start(now); osc2.stop(now + durSec + 0.08);
-
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(0.52, now + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.28, durSec * 1.15));
-    } else if (tone === "marimba") {
-      osc.type = "triangle";
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(0.58, now + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0008, now + Math.min(0.48, durSec * 0.95));
-    } else {
-      osc.type = "triangle";
-      const filt = audioCtx.createBiquadFilter();
-      filt.type = "lowpass"; filt.frequency.value = 1800;
-      osc.connect(filt); filt.connect(g); g.connect(audioCtx.destination);
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(0.55, now + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, now + durSec * 1.1);
-      osc.frequency.setValueAtTime(freq, now);
-      osc.start(now); osc.stop(now + durSec * 1.15);
-      return;
-    }
-    osc.frequency.setValueAtTime(freq, now);
-    osc.connect(g); g.connect(audioCtx.destination);
-    osc.start(now); osc.stop(now + durSec * 1.2 + 0.06);
+  function getBoundSongSrc(idx) {
+    if (localBlobUrls[idx]) return localBlobUrls[idx];
+    if (pState.customAudioUrls && pState.customAudioUrls[idx]) return pState.customAudioUrls[idx];
+    return "";
   }
 
   function renderSongList() {
@@ -695,20 +656,23 @@
     if (!box) return;
     box.innerHTML = SONGS.map((s, idx) => {
       const act = idx === curSongIdx;
+      const hasBound = !!getBoundSongSrc(idx);
+      const badge = act && songPlaying ? "播放中 ♫" : (hasBound ? "已绑音频 🎧" : (act ? "当前选中" : "去听真人 ▶"));
       return `
         <div class="song-pick-row flex items-center justify-between p-3 rounded-xl cursor-pointer transition" data-sidx="${idx}" style="background-color:${act ? "#F1ECFF" : "#FAF8F3"}; border:1.5px solid ${act ? "#9C8CE8" : "#EAE5D9"};">
           <div>
             <div class="text-xs font-bold" style="color:#2E322F;">${idx + 1}. ${s.title}</div>
             <div class="text-xs" style="color:#8A8F8B;">${s.sub}</div>
           </div>
-          <span class="text-xs font-bold" style="color:#6348B5;">${act && songPlaying ? "播放中 ♫" : "点播 ▶"}</span>
+          <span class="text-xs font-bold" style="color:${hasBound ? "#2F7D4E" : "#6348B5"};">${badge}</span>
         </div>
       `;
     }).join("");
     box.querySelectorAll(".song-pick-row").forEach(el => {
       el.addEventListener("click", () => {
-        selectSong(Number(el.dataset.sidx));
-        playSong();
+        const idx = Number(el.dataset.sidx);
+        selectSong(idx);
+        if (getBoundSongSrc(idx)) playSong();
       });
     });
   }
@@ -722,65 +686,87 @@
     tEl.textContent = s.title;
     document.getElementById("curSongSub").textContent = s.sub;
     document.getElementById("curActionHint").textContent = s.lines[0].action;
-    document.getElementById("lyricsBox").innerHTML = s.lines.map((l, i) =>
-      `<div class="lyric-line text-xs px-2.5 py-1.5 rounded-lg transition" id="lyric-${i}" style="color:${i === 0 ? "#2F7D4E" : "#8A8F8B"}; background-color:${i === 0 ? "#EAF5EE" : "transparent"}; font-weight:${i === 0 ? "700" : "400"};">${l.text}</div>`
-    ).join("");
+
+    // 渲染一键直达国内真人演唱平台按钮
+    const linksBox = document.getElementById("songOnlineLinks");
+    if (linksBox) {
+      const qXmly = encodeURIComponent(`${s.title} 儿歌 真人`);
+      const qNetease = encodeURIComponent(`${s.title} 儿歌`);
+      const qBili = encodeURIComponent(`${s.title} 儿歌 小蓓蕾`);
+      const platforms = [
+        { name: "喜马拉雅", sub: "纯音频护眼", icon: "🎧", url: `https://m.ximalaya.com/search/${qXmly}`, bg: "#FFF3EB", border: "#F4C5A3", color: "#C85A17" },
+        { name: "网易云音乐", sub: "真人童声版", icon: "🎵", url: `https://music.163.com/#/search/m/?s=${qNetease}`, bg: "#FFF0F1", border: "#F2B6BC", color: "#C62F2F" },
+        { name: "B站真人版", sub: "小蓓蕾合唱", icon: "📺", url: `https://m.bilibili.com/search?keyword=${qBili}`, bg: "#EEF7FF", border: "#B7D9F8", color: "#1E6DB7" }
+      ];
+      linksBox.innerHTML = platforms.map(p => `
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-2.5 rounded-xl text-center transition" style="background-color:${p.bg}; border:1px solid ${p.border}; color:${p.color}; text-decoration:none;">
+          <span class="text-base leading-none">${p.icon}</span>
+          <span class="text-xs font-bold mt-1.5">${p.name}</span>
+          <span style="font-size:10px; opacity:0.8;">${p.sub}</span>
+        </a>
+      `).join("");
+    }
+
+    // 同步站内原生 <audio> 播放器
+    const src = getBoundSongSrc(idx);
+    const wrap = document.getElementById("realAudioWrap");
+    const audioEl = document.getElementById("realSongAudio");
+    const urlInput = document.getElementById("customAudioUrlInput");
+    if (urlInput) urlInput.value = (pState.customAudioUrls && pState.customAudioUrls[idx]) ? pState.customAudioUrls[idx] : "";
+    if (wrap && audioEl) {
+      if (src) {
+        audioEl.src = src;
+        wrap.classList.remove("hidden");
+      } else {
+        audioEl.removeAttribute("src");
+        audioEl.load();
+        wrap.classList.add("hidden");
+      }
+    }
+
+    // 渲染可点击切换动作提示的歌词
+    const lyricsBox = document.getElementById("lyricsBox");
+    if (lyricsBox) {
+      lyricsBox.innerHTML = s.lines.map((l, i) =>
+        `<div class="lyric-line text-xs px-2.5 py-1.5 rounded-lg cursor-pointer transition" data-lidx="${i}" id="lyric-${i}" style="color:${i === 0 ? "#2F7D4E" : "#8A8F8B"}; background-color:${i === 0 ? "#EAF5EE" : "transparent"}; font-weight:${i === 0 ? "700" : "400"};">${l.text}</div>`
+      ).join("");
+      lyricsBox.querySelectorAll(".lyric-line").forEach(el => {
+        el.addEventListener("click", () => {
+          const li = Number(el.dataset.lidx);
+          document.getElementById("curActionHint").textContent = s.lines[li].action;
+          lyricsBox.querySelectorAll(".lyric-line").forEach((row, i) => {
+            row.style.color = i === li ? "#2F7D4E" : "#8A8F8B";
+            row.style.backgroundColor = i === li ? "#EAF5EE" : "transparent";
+            row.style.fontWeight = i === li ? "700" : "400";
+          });
+        });
+      });
+    }
+
     renderSongList();
   }
 
   function stopSong() {
+    const audioEl = document.getElementById("realSongAudio");
+    if (audioEl && !audioEl.paused) {
+      try { audioEl.pause(); } catch (e) {}
+    }
     songPlaying = false;
-    songTimers.forEach(clearTimeout);
-    songTimers = [];
-    const btn = document.getElementById("songPlayBtn");
-    if (btn) btn.textContent = "▶ 播放";
     renderSongList();
     updateMiniPlayer();
-  }
-
-  function scheduleSongSequence() {
-    if (!songPlaying) return;
-    const s = SONGS[curSongIdx];
-    const beatMs = (60000 / s.bpm) / songSpeed;
-    let offset = 0;
-    s.lines.forEach((line, lIdx) => {
-      const tLine = setTimeout(() => {
-        if (!songPlaying) return;
-        document.getElementById("curActionHint").textContent = line.action;
-        document.querySelectorAll(".lyric-line").forEach((el, i) => {
-          el.style.color = i === lIdx ? "#2F7D4E" : "#8A8F8B";
-          el.style.backgroundColor = i === lIdx ? "#EAF5EE" : "transparent";
-          el.style.fontWeight = i === lIdx ? "700" : "400";
-        });
-      }, offset);
-      songTimers.push(tLine);
-      line.notes.forEach(([note, beats]) => {
-        const durMs = beats * beatMs;
-        const tNote = setTimeout(() => {
-          if (!songPlaying) return;
-          playNote(NOTE_FREQ[note] || 0, durMs / 1000, songTone);
-        }, offset);
-        songTimers.push(tNote);
-        offset += durMs;
-      });
-      offset += beatMs * 0.45;
-    });
-    const tEnd = setTimeout(() => { if (songPlaying) scheduleSongSequence(); }, offset + 600);
-    songTimers.push(tEnd);
   }
 
   function playSong() {
-    const ctx = ensureAudioCtx();
-    stopSong();
-    songPlaying = true;
-    const btn = document.getElementById("songPlayBtn");
-    if (btn) btn.textContent = "■ 停止";
-    renderSongList();
-    updateMiniPlayer();
-    if (ctx && ctx.state !== "running" && typeof ctx.resume === "function") {
-      ctx.resume().then(() => scheduleSongSequence()).catch(() => scheduleSongSequence());
+    const audioEl = document.getElementById("realSongAudio");
+    const src = getBoundSongSrc(curSongIdx);
+    if (audioEl && src) {
+      if (audioEl.src !== src) audioEl.src = src;
+      const p = audioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => toast("请点击上方播放器里的 ▶ 按钮开始播放真人音频"));
+      }
     } else {
-      scheduleSongSequence();
+      toast("请点「喜马拉雅 / 网易云 / B站真人版」听真人演唱，或绑定音频直链");
     }
   }
 
@@ -936,26 +922,74 @@
     if (sTab) sTab.addEventListener("click", () => setAudioSubTab("songs"));
     if (nTab) nTab.addEventListener("click", () => setAudioSubTab("noise"));
 
-    const songPlayBtn = document.getElementById("songPlayBtn");
-    if (songPlayBtn) songPlayBtn.addEventListener("click", () => { if (songPlaying) stopSong(); else playSong(); });
-
-    document.querySelectorAll(".speed-btn").forEach(b => {
-      b.addEventListener("click", () => {
-        songSpeed = Number(b.dataset.speed);
-        document.querySelectorAll(".speed-btn").forEach(x => { x.style.backgroundColor = "#FFFFFF"; x.style.color = "#5C615D"; });
-        b.style.backgroundColor = "#8974C9"; b.style.color = "#FFFFFF";
-        if (songPlaying) playSong();
+    const realAudioEl = document.getElementById("realSongAudio");
+    if (realAudioEl) {
+      realAudioEl.addEventListener("play", () => {
+        songPlaying = true;
+        renderSongList();
+        updateMiniPlayer();
       });
-    });
-
-    document.querySelectorAll(".tone-btn").forEach(b => {
-      b.addEventListener("click", () => {
-        songTone = b.dataset.tone;
-        document.querySelectorAll(".tone-btn").forEach(x => { x.style.backgroundColor = "#FFFFFF"; x.style.color = "#5C615D"; });
-        b.style.backgroundColor = "#8974C9"; b.style.color = "#FFFFFF";
-        if (songPlaying) playSong();
+      realAudioEl.addEventListener("pause", () => {
+        songPlaying = false;
+        renderSongList();
+        updateMiniPlayer();
       });
-    });
+      realAudioEl.addEventListener("ended", () => {
+        songPlaying = false;
+        renderSongList();
+        updateMiniPlayer();
+      });
+    }
+
+    const saveUrlBtn = document.getElementById("saveAudioUrlBtn");
+    if (saveUrlBtn) {
+      saveUrlBtn.addEventListener("click", () => {
+        const inp = document.getElementById("customAudioUrlInput");
+        const url = inp ? inp.value.trim() : "";
+        if (!url || !/^https?:\/\//i.test(url)) {
+          toast("请粘贴以 http:// 或 https:// 开头的音频直链");
+          return;
+        }
+        if (!pState.customAudioUrls) pState.customAudioUrls = {};
+        delete localBlobUrls[curSongIdx];
+        pState.customAudioUrls[curSongIdx] = url;
+        savePlayState();
+        selectSong(curSongIdx);
+        playSong();
+        toast(`已为《${SONGS[curSongIdx].title}》绑定真人音频直链`);
+      });
+    }
+
+    const clearAudioBtn = document.getElementById("clearCustomAudioBtn");
+    if (clearAudioBtn) {
+      clearAudioBtn.addEventListener("click", () => {
+        stopSong();
+        if (localBlobUrls[curSongIdx]) {
+          try { URL.revokeObjectURL(localBlobUrls[curSongIdx]); } catch (e) {}
+          delete localBlobUrls[curSongIdx];
+        }
+        if (pState.customAudioUrls) delete pState.customAudioUrls[curSongIdx];
+        savePlayState();
+        selectSong(curSongIdx);
+        toast("已移除当前歌曲绑定的音频");
+      });
+    }
+
+    const localFileInp = document.getElementById("localAudioFileInput");
+    if (localFileInp) {
+      localFileInp.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (localBlobUrls[curSongIdx]) {
+          try { URL.revokeObjectURL(localBlobUrls[curSongIdx]); } catch (err) {}
+        }
+        localBlobUrls[curSongIdx] = URL.createObjectURL(file);
+        selectSong(curSongIdx);
+        playSong();
+        toast(`已加载本地真人音频：${file.name}`);
+        e.target.value = "";
+      });
+    }
 
     const stopAllBtn = document.getElementById("stopAllNoiseBtn");
     if (stopAllBtn) stopAllBtn.addEventListener("click", stopAllNoises);

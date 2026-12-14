@@ -1,4 +1,4 @@
-/* 素宝食光 · 零外链离线内置样式表（确保国内手机网络秒开不走样） */
+/* 新庐素养宝宝照料中心 · 零外链离线内置样式表（确保国内手机网络秒开不走样） */
 *, *::before, *::after { box-sizing: border-box; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 button, input, select { font: inherit; color: inherit; }
@@ -20,6 +20,7 @@ button { background: transparent; border: none; }
 
 .hidden { display: none !important; }
 .flex { display: flex; }
+.inline-flex { display: inline-flex; }
 .grid { display: grid; }
 .flex-1 { flex: 1 1 0%; }
 .flex-col { flex-direction: column; }
@@ -91,6 +92,7 @@ button { background: transparent; border: none; }
 .text-xs { font-size: 0.75rem; line-height: 1.1rem; }
 .text-sm { font-size: 0.875rem; line-height: 1.3rem; }
 .text-base { font-size: 1rem; line-height: 1.45rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.55rem; }
 .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
 .font-medium { font-weight: 500; }
 .font-semibold { font-weight: 600; }

@@ -1,7 +1,7 @@
 {
-  "name": "素宝食光 · 纯素宝宝成长膳食规划",
-  "short_name": "素宝食光",
-  "description": "纯素一家三口「一锅出」成长膳食规划师：按宝宝出生日期实时算月龄，结合四季时令、七彩能量、奶量与核心营养素追踪。",
+  "name": "新庐素养宝宝照料中心",
+  "short_name": "新庐素养宝宝照料中心",
+  "description": "新庐素养宝宝照料中心：纯素一家三口「一锅出」成长膳食规划、每日零成本陪玩编织、真人儿歌与助眠白噪音、成长走7记录。",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

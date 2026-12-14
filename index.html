@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#F7F5EE" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="素宝食光" />
+  <meta name="apple-mobile-web-app-title" content="新庐素养宝宝照料中心" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-apple-v4.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v4.png" />
   <link rel="shortcut icon" href="./icon-192-v4.png" />
-  <title>🌈 素宝食光 · 纯素一家三口宝宝成长膳食规划</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <title>🌈 新庐素养宝宝照料中心</title>
+  <link rel="stylesheet" href="./styles.css?v=6" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -135,9 +135,9 @@
     <header class="space-y-2.5">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h1 class="text-xl font-bold tracking-tight flex items-center gap-1.5" style="color:#262A27;">
+          <h1 class="text-lg font-bold tracking-tight flex flex-wrap items-center gap-1.5" style="color:#262A27;">
             <span>🌈</span>
-            <span>素宝食光</span>
+            <span>新庐素养宝宝照料中心</span>
             <span class="text-xs font-medium px-2 py-0.5 rounded-full" style="background:linear-gradient(90deg,#FFF0EE,#FFF7E0,#EAF6EE,#EFEAFE); color:#5C615D;">七彩能量</span>
           </h1>
           <p id="headerSubtitle" class="text-xs mt-0.5" style="color:#787D79;"></p>
@@ -419,46 +419,62 @@
          =========================== -->
     <section id="section-audio" class="hidden space-y-3 fade-up">
       <div class="p-3 rounded-2xl text-xs" style="background-color:#FFF8E1; border:1px solid #F3D999; color:#8A5E14;">
-        🔊 <strong>苹果手机出声提醒：</strong>全部儿歌与白噪音均为纯本地合成（断网也能播）。播放前请关闭机身左侧<strong>静音拨片</strong>并调大媒体音量。
+        🎤 <strong>真人演唱 + 离线白噪音：</strong>儿歌支持一键直达国内真人童声演唱（喜马拉雅 / 网易云 / B站），也可绑定自己的 MP3 链接或手机音频在页内循环播；6 种助眠白噪音为本地生成（苹果手机播白噪音时请关闭左侧静音拨片）。
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <button id="audioSubSongs" type="button" class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer" data-active="true">🎵 互动儿歌盒 (8首)</button>
+        <button id="audioSubSongs" type="button" class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer" data-active="true">🎤 真人儿歌盒 (8首)</button>
         <button id="audioSubNoise" type="button" class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer">🌙 助眠白噪音 (6种)</button>
       </div>
 
-      <!-- 儿歌面板 -->
+      <!-- 真人演唱儿歌面板 -->
       <div id="panel-songs" class="space-y-3">
         <div class="warm-card p-4 space-y-3" style="background:linear-gradient(145deg,#FFFFFF,#F9F6FF);">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-start justify-between gap-2">
             <div>
               <div id="curSongTitle" class="text-base font-bold" style="color:#2E322F;">小手拍拍</div>
               <div id="curSongSub" class="text-xs" style="color:#8A8F8B;">肢体指认 · 1岁半~3岁最爱</div>
             </div>
-            <button id="songPlayBtn" type="button" class="px-4 py-2 rounded-full bg-[#3B8E5B] text-white text-xs font-bold cursor-pointer">▶ 播放</button>
+            <span class="season-pill shrink-0">🎤 真人演唱</span>
           </div>
+
+          <!-- 原生真人音频播放器（绑定 MP3 链接或本地音频后直接站内播放） -->
+          <div id="realAudioWrap" class="hidden p-2.5 rounded-xl bg-[#F4F8F5] border border-[#CDE6D6] space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[#2F7D4E]">🎧 已绑定真人音频（站内直接播）</span>
+              <button id="clearCustomAudioBtn" type="button" class="text-xs text-[#8A8F8B] cursor-pointer">移除</button>
+            </div>
+            <audio id="realSongAudio" controls playsinline loop class="w-full" style="height:40px;"></audio>
+          </div>
+
+          <!-- 一键直达国内真人演唱平台 -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold" style="color:#4A504C;">🌐 一键听真人童声演唱（国内直达）</div>
+            <div id="songOnlineLinks" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- 绑定自己的真人 MP3 链接或本地录音/音频 -->
+          <div class="p-2.5 soft-tile space-y-2 text-xs">
+            <div class="font-semibold" style="color:#4A504C;">💿 想在页面内直接循环播？绑定真人音频链接或选手机音频：</div>
+            <div class="flex gap-1.5">
+              <input id="customAudioUrlInput" type="url" placeholder="粘贴线上 MP3/M4A 音频直链..." class="flex-1 text-xs px-2.5 py-1.5 rounded-lg bg-white border border-[#E5DFD2] text-[#2E322F] focus:outline-none focus:border-[#3B8E5B]" />
+              <button id="saveAudioUrlBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#3B8E5B] text-white font-medium cursor-pointer shrink-0">保存</button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5DFD2] text-[#4A504C] cursor-pointer">
+              <span>📂 从手机选取真人音频 / 爸妈清唱录音</span>
+              <input id="localAudioFileInput" type="file" accept="audio/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- 爸爸互动动作与歌词卡片 -->
           <div class="p-3 rounded-xl space-y-1" style="background-color:#FFFBF3; border:1.5px solid #F0AE6E;">
-            <div class="text-xs font-bold" style="color:#C46D1B;">👏 此刻爸爸互动动作提示</div>
+            <div class="text-xs font-bold" style="color:#C46D1B;">👏 放真人儿歌时 · 爸爸同步互动动作（点下方歌词切换提示）</div>
             <div id="curActionHint" class="text-sm font-bold" style="color:#2E322F;"></div>
           </div>
           <div id="lyricsBox" class="space-y-1"></div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F0ECE1] text-xs">
-            <div class="flex items-center gap-1">
-              <span style="color:#8A8F8B;">语速</span>
-              <button type="button" class="speed-btn px-2 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-speed="0.8">0.8x</button>
-              <button type="button" class="speed-btn px-2 py-1 rounded-lg border border-[#E6E1D5] cursor-pointer" data-speed="1" style="background-color:#8974C9; color:#FFFFFF;">1.0x</button>
-              <button type="button" class="speed-btn px-2 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-speed="1.2">1.2x</button>
-            </div>
-            <div class="flex items-center gap-1">
-              <span style="color:#8A8F8B;">音色</span>
-              <button type="button" class="tone-btn px-2 py-1 rounded-lg border border-[#E6E1D5] cursor-pointer" data-tone="musicbox" style="background-color:#8974C9; color:#FFFFFF;">八音盒</button>
-              <button type="button" class="tone-btn px-2 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-tone="marimba">木琴</button>
-              <button type="button" class="tone-btn px-2 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-tone="piano">柔钢琴</button>
-            </div>
-          </div>
         </div>
         <div class="warm-card p-3.5 space-y-2">
-          <div class="text-xs font-bold" style="color:#2E322F;">🎶 点选切换儿歌</div>
+          <div class="text-xs font-bold" style="color:#2E322F;">🎶 点选切换儿歌（8首经典互动童谣）</div>
           <div id="songListBox" class="space-y-2"></div>
         </div>
       </div>
@@ -2512,7 +2528,7 @@
     document.getElementById('copyShoppingBtn').addEventListener('click', () => {
       const map = buildShoppingMap();
       const ageInfo = getAgeInfo(state.selectedDate);
-      const lines = [`【🌱 素宝食光 · ${SEASONS[state.season].name}买菜清单（${ageInfo.fullText}）】`];
+      const lines = [`【🌈 新庐素养宝宝照料中心 · ${SEASONS[state.season].name}买菜清单（${ageInfo.fullText}）】`];
       Object.entries(map).forEach(([cat, itemMap]) => {
         if (itemMap.size === 0) return;
         lines.push(`\n■ ${cat}`);
@@ -2570,7 +2586,7 @@
 
     renderAll();
   </script>
-  <script src="./play_audio.js?v=5"></script>
+  <script src="./play_audio.js?v=6"></script>
   <script>
     if (window.SubaoPlayAudio) window.SubaoPlayAudio.init();
   </script>
