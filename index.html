@@ -171,8 +171,8 @@
         </div>
       </div>
 
-      <!-- Rounded Pill Navigation Tabs -->
-      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="主导航">
+      <!-- Eat Section Sub Navigation Pills -->
+      <nav id="eatSubNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="食谱子导航">
         <button class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-tab="today" data-active="true">
           <span>📅</span><span>今日食谱</span>
         </button>
@@ -184,9 +184,6 @@
         </button>
         <button class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-tab="prep">
           <span>🥣</span><span>备菜流程</span>
-        </button>
-        <button class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer flex items-center gap-1" data-tab="guide">
-          <span>📚</span><span>营养百科</span>
         </button>
       </nav>
     </header>
@@ -345,13 +342,226 @@
     </section>
 
     <!-- ===========================
-         TAB 5: NUTRITION GUIDE
+         SECTION 2: PLAY (每日陪玩 + 3秒随手编)
          =========================== -->
-    <section id="tab-guide" class="hidden space-y-3 fade-up">
-      <div id="guideCards" class="space-y-3"></div>
+    <section id="section-play" class="hidden space-y-3 fade-up">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <button type="button" class="nav-pill play-sub-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer" data-playsub="timeline" data-active="true">🧸 今日陪玩流水线</button>
+        <button type="button" class="nav-pill play-sub-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer" data-playsub="weaver">🧩 3秒随手编织台</button>
+      </div>
+
+      <!-- Sub 1: 今日陪玩流水线 -->
+      <div id="play-sub-timeline" class="space-y-3">
+        <div class="warm-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold" style="color:#2E322F;">🧸 今日零成本居家陪玩流水线</h2>
+              <p class="text-xs mt-0.5" style="color:#787D79;">自动同步宝宝实时月龄 · 先动后静 · 傍晚爸爸主场帮妈妈喘息 1 小时</p>
+            </div>
+          </div>
+          <div id="playDevStrip" class="flex flex-wrap gap-1.5"></div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center justify-between gap-1 px-2.5 py-2 soft-tile">
+              <span style="color:#6F7470;">⏰ 起床</span>
+              <select id="playWakeSelect" class="bg-transparent font-bold text-[#2E322F] focus:outline-none cursor-pointer">
+                <option value="06:30">06:30</option>
+                <option value="07:00">07:00</option>
+                <option value="07:30">07:30</option>
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+              </select>
+            </label>
+            <label class="flex items-center justify-between gap-1 px-2.5 py-2 soft-tile">
+              <span style="color:#6F7470;">😴 白天</span>
+              <select id="playNapSelect" class="bg-transparent font-bold text-[#2E322F] focus:outline-none cursor-pointer">
+                <option value="1">1 觉模式</option>
+                <option value="2">2 觉模式</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="regenPlayAllBtn" type="button" class="text-xs px-3.5 py-1.5 rounded-full bg-[#3B8E5B] text-white font-medium cursor-pointer">↻ 重编今日整套玩法</button>
+            <button id="jumpDadBtn" type="button" class="text-xs px-3.5 py-1.5 rounded-full bg-[#FFF1E2] text-[#C46D1B] font-medium cursor-pointer">⚡ 直达爸爸主场 1 小时</button>
+          </div>
+        </div>
+        <div id="playTimelineList" class="space-y-3"></div>
+      </div>
+
+      <!-- Sub 2: 3秒随手编织台 -->
+      <div id="play-sub-weaver" class="hidden space-y-3">
+        <div class="warm-card p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold" style="color:#2E322F;">🧩 3 秒随手编织台（道生一）</h2>
+            <p class="text-xs mt-0.5" style="color:#787D79;">扫一眼客厅，抓起任何普通物品，剥掉名字，套上原理当场编。</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-bold" style="color:#2E322F;">1. 眼前抓到了什么东西？（可点选或自己输）</div>
+            <input id="weaverItemInput" type="text" value="空矿泉水瓶" placeholder="例如：一只拖鞋、空矿泉水瓶、纸箱、毛巾..." class="w-full text-xs px-3 py-2 rounded-xl bg-[#F8F6F0] border border-[#E5DFD2] text-[#2E322F] focus:outline-none focus:border-[#3B8E5B]" />
+            <div id="weaverQuickItems" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-bold" style="color:#2E322F;">2. 去名相：它有什么物理属性？（可多选）</div>
+            <div id="weaverPropChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-bold" style="color:#2E322F;">3. 套用哪条底层编织原理？</div>
+            <div id="weaverPrinChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <button id="weaveNowBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#3B8E5B] text-white text-xs font-bold cursor-pointer">✨ 立即合成原创玩法</button>
+        </div>
+        <div id="weaverResultBox"></div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         SECTION 3: AUDIO (8首互动儿歌 + 6种白噪音)
+         =========================== -->
+    <section id="section-audio" class="hidden space-y-3 fade-up">
+      <div class="p-3 rounded-2xl text-xs" style="background-color:#FFF8E1; border:1px solid #F3D999; color:#8A5E14;">
+        🔊 <strong>苹果手机出声提醒：</strong>全部儿歌与白噪音均为纯本地合成（断网也能播）。播放前请关闭机身左侧<strong>静音拨片</strong>并调大媒体音量。
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <button id="audioSubSongs" type="button" class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer" data-active="true">🎵 互动儿歌盒 (8首)</button>
+        <button id="audioSubNoise" type="button" class="nav-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer">🌙 助眠白噪音 (6种)</button>
+      </div>
+
+      <!-- 儿歌面板 -->
+      <div id="panel-songs" class="space-y-3">
+        <div class="warm-card p-4 space-y-3" style="background:linear-gradient(145deg,#FFFFFF,#F9F6FF);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div id="curSongTitle" class="text-base font-bold" style="color:#2E322F;">小手拍拍</div>
+              <div id="curSongSub" class="text-xs" style="color:#8A8F8B;">肢体指认 · 1岁半~3岁最爱</div>
+            </div>
+            <button id="songPlayBtn" type="button" class="px-4 py-2 rounded-full bg-[#3B8E5B] text-white text-xs font-bold cursor-pointer">▶ 播放</button>
+          </div>
+          <div class="p-3 rounded-xl space-y-1" style="background-color:#FFFBF3; border:1.5px solid #F0AE6E;">
+            <div class="text-xs font-bold" style="color:#C46D1B;">👏 此刻爸爸互动动作提示</div>
+            <div id="curActionHint" class="text-sm font-bold" style="color:#2E322F;"></div>
+          </div>
+          <div id="lyricsBox" class="space-y-1"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F0ECE1] text-xs">
+            <div class="flex items-center gap-1">
+              <span style="color:#8A8F8B;">语速</span>
+              <button type="button" class="speed-btn px-2 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-speed="0.8">0.8x</button>
+              <button type="button" class="speed-btn px-2 py-1 rounded-lg border border-[#E6E1D5] cursor-pointer" data-speed="1" style="background-color:#8974C9; color:#FFFFFF;">1.0x</button>
+              <button type="button" class="speed-btn px-2 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-speed="1.2">1.2x</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <span style="color:#8A8F8B;">音色</span>
+              <button type="button" class="tone-btn px-2 py-1 rounded-lg border border-[#E6E1D5] cursor-pointer" data-tone="musicbox" style="background-color:#8974C9; color:#FFFFFF;">八音盒</button>
+              <button type="button" class="tone-btn px-2 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-tone="marimba">木琴</button>
+              <button type="button" class="tone-btn px-2 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-tone="piano">柔钢琴</button>
+            </div>
+          </div>
+        </div>
+        <div class="warm-card p-3.5 space-y-2">
+          <div class="text-xs font-bold" style="color:#2E322F;">🎶 点选切换儿歌</div>
+          <div id="songListBox" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- 白噪音面板 -->
+      <div id="panel-noise" class="hidden space-y-3">
+        <div class="warm-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold" style="color:#2E322F;">🌙 助眠声景混音台</h2>
+              <p class="text-xs mt-0.5" style="color:#787D79;">点选任意卡片即发声，可同时叠加 2~3 种自然声音</p>
+            </div>
+            <button id="stopAllNoiseBtn" type="button" class="swap-chip px-2.5 py-1 text-xs font-medium cursor-pointer">全部停止</button>
+          </div>
+          <div id="noiseGrid" class="grid grid-cols-2 gap-2.5"></div>
+          <div class="pt-3 border-t border-[#F0ECE1] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold" style="color:#2E322F;">⏱ 定时渐弱 <span id="timerRemain" style="color:#6348B5;"></span></span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="noise-timer-btn px-2.5 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-min="0">不定时</button>
+              <button type="button" class="noise-timer-btn px-2.5 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-min="15">15分</button>
+              <button type="button" class="noise-timer-btn px-2.5 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-min="30">30分</button>
+              <button type="button" class="noise-timer-btn px-2.5 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-min="45">45分</button>
+              <button type="button" class="noise-timer-btn px-2.5 py-1 rounded-lg border border-[#E6E1D5] bg-white text-[#5C615D] cursor-pointer" data-min="60">60分</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         SECTION 4: GROWTH (走7合1 + 博物馆 + 发育地图 & 素宝百科)
+         =========================== -->
+    <section id="section-growth" class="hidden space-y-3 fade-up">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <button type="button" class="nav-pill growth-sub-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer" data-growthsub="seven" data-active="true">🌈 走7合1 & 博物馆</button>
+        <button type="button" class="nav-pill growth-sub-pill shrink-0 px-3.5 py-1.5 text-xs font-medium cursor-pointer" data-growthsub="guide">📚 发育地图 & 素宝百科</button>
+      </div>
+
+      <div id="growth-sub-seven" class="space-y-3">
+        <div class="warm-card p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold" style="color:#2E322F;">🌈 基因白峰 · 走 7 合 1 打卡</h2>
+            <p class="text-xs mt-0.5" style="color:#787D79;">每天陪娃 1 小时帮妈妈喘息，赤橙黄绿青蓝紫合一成白光，9 次沉淀家庭新基因。</p>
+          </div>
+          <div id="sevenRow" class="grid grid-cols-7 gap-1.5"></div>
+          <div id="whitePeakBox" class="p-3 rounded-xl text-xs text-center border font-medium"></div>
+          <div class="flex items-center justify-between text-xs" style="color:#5C615D;">
+            <span>累计完成循环：<strong id="geneCount">0</strong> / 9 次成基因</span>
+            <button id="resetSevenBtn" type="button" class="swap-chip px-2.5 py-1 text-xs cursor-pointer">开启新一轮走7</button>
+          </div>
+        </div>
+
+        <div class="warm-card p-4 space-y-2.5">
+          <div>
+            <h2 class="text-sm font-bold" style="color:#2E322F;">🏛️ 我的博物馆 · 今日带娃微触动</h2>
+            <p class="text-xs mt-0.5" style="color:#787D79;">把今日陪娃的一件小事 × 当下真实感受记下来，随时沉淀养分。</p>
+          </div>
+          <input id="museumEventInput" type="text" placeholder="今日小事（如：和女儿用纸箱玩钻山洞）" class="w-full text-xs px-3 py-2 rounded-xl bg-[#F8F6F0] border border-[#E5DFD2] text-[#2E322F] focus:outline-none focus:border-[#3B8E5B]" />
+          <input id="museumFeelInput" type="text" placeholder="当下感受与触动（如：她笑出声时我心里突然松了下来）" class="w-full text-xs px-3 py-2 rounded-xl bg-[#F8F6F0] border border-[#E5DFD2] text-[#2E322F] focus:outline-none focus:border-[#3B8E5B]" />
+          <button id="saveMuseumLogBtn" type="button" class="w-full py-2 rounded-xl bg-[#3B8E5B] text-white text-xs font-bold cursor-pointer">沉淀今日颗粒</button>
+          <div id="museumLogList" class="space-y-2 pt-1"></div>
+        </div>
+      </div>
+
+      <div id="growth-sub-guide" class="hidden space-y-3">
+        <div class="warm-card p-4 space-y-2.5">
+          <h2 class="text-sm font-bold" style="color:#2E322F;">🗺️ 0–3 岁发育基础代码地图</h2>
+          <p class="text-xs" style="color:#787D79;">随宝宝生日自动高亮当前阶段，陪玩与膳食同步成长。</p>
+          <div id="devMapList" class="space-y-2"></div>
+        </div>
+        <div id="guideCards" class="space-y-3"></div>
+      </div>
     </section>
 
   </div>
+
+  <!-- Floating Mini Audio Player -->
+  <div id="miniPlayerBar" class="hidden fixed left-1/2 -translate-x-1/2 z-50 px-3.5 py-2.5 rounded-2xl shadow-lg flex items-center justify-between gap-2" style="bottom:calc(70px + env(safe-area-inset-bottom, 0px)); width:calc(100% - 24px); max-width:34rem; background-color:rgba(46,50,47,0.95); color:#FFFFFF;">
+    <div class="min-w-0">
+      <div id="miniTitle" class="text-xs font-bold truncate">正在播放</div>
+      <div class="text-xs" style="opacity:0.75;">本地合成播放中 · 切页面不中断</div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="miniGoAudioBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer" style="background:rgba(255,255,255,0.18); color:#fff;">去声景</button>
+      <button id="miniStopAudioBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer" style="background:#D96658; color:#fff;">停止</button>
+    </div>
+  </div>
+
+  <!-- Bottom 4-Pillar Native-Style Navigation Bar -->
+  <nav class="fixed left-1/2 -translate-x-1/2 w-full max-w-xl z-40 grid grid-cols-4 border-t border-[#EAE5D9]" style="bottom:0; background:rgba(255,255,255,0.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:6px 4px calc(8px + env(safe-area-inset-bottom, 0px));" aria-label="底部主导航">
+    <button type="button" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-xs cursor-pointer" data-section="eat">
+      <span class="text-base leading-none">🍚</span><span>吃·食谱</span>
+    </button>
+    <button type="button" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-xs cursor-pointer" data-section="play">
+      <span class="text-base leading-none">🧸</span><span>玩·陪玩</span>
+    </button>
+    <button type="button" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-xs cursor-pointer" data-section="audio">
+      <span class="text-base leading-none">🎵</span><span>听·儿歌</span>
+    </button>
+    <button type="button" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-xs cursor-pointer" data-section="growth">
+      <span class="text-base leading-none">🌈</span><span>长·成长</span>
+    </button>
+  </nav>
 
   <!-- Cozy Bottom Sheet / Modal for One-Pot Recipe Details -->
   <div id="recipeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
@@ -368,7 +578,7 @@
   </div>
 
   <!-- Warm Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#2E322F] text-white text-xs font-medium shadow-lg"></div>
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#2E322F] text-white text-xs font-medium shadow-lg" style="top:68px;"></div>
 
   <script>
     // ===========================
@@ -1485,14 +1695,66 @@
         noAlliumBtn.style.color = '#5C615D';
       }
 
-      document.querySelectorAll('.nav-pill').forEach(btn => {
-        btn.dataset.active = btn.dataset.tab === state.activeTab ? 'true' : 'false';
+      if (!state.mainSection) state.mainSection = 'eat';
+      if (!state.playSub) state.playSub = 'timeline';
+      if (!state.growthSub) state.growthSub = 'seven';
+
+      // Bottom 4-tab bar highlight
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        const isAct = btn.dataset.section === state.mainSection;
+        btn.style.color = isAct ? '#3B8E5B' : '#8A8F8B';
+        btn.style.fontWeight = isAct ? '700' : '500';
       });
-      ['today', 'week', 'shopping', 'prep', 'guide'].forEach(t => {
+
+      // Show/hide top eat sub-nav
+      const eatNav = document.getElementById('eatSubNav');
+      if (eatNav) {
+        if (state.mainSection === 'eat') eatNav.classList.remove('hidden');
+        else eatNav.classList.add('hidden');
+      }
+
+      // Show/hide 4 main sections
+      const eatIds = ['today', 'week', 'shopping', 'prep'];
+      eatIds.forEach(t => {
         const sec = document.getElementById('tab-' + t);
-        if (t === state.activeTab) sec.classList.remove('hidden');
+        if (!sec) return;
+        if (state.mainSection === 'eat' && state.activeTab === t) sec.classList.remove('hidden');
         else sec.classList.add('hidden');
       });
+      document.querySelectorAll('.nav-pill[data-tab]').forEach(btn => {
+        btn.dataset.active = btn.dataset.tab === state.activeTab ? 'true' : 'false';
+      });
+
+      ['play', 'audio', 'growth'].forEach(secName => {
+        const el = document.getElementById('section-' + secName);
+        if (!el) return;
+        if (state.mainSection === secName) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      // Play sub-tabs
+      document.querySelectorAll('.play-sub-pill').forEach(btn => {
+        btn.dataset.active = btn.dataset.playsub === state.playSub ? 'true' : 'false';
+      });
+      const ptEl = document.getElementById('play-sub-timeline');
+      const pwEl = document.getElementById('play-sub-weaver');
+      if (ptEl && pwEl) {
+        if (state.playSub === 'timeline') { ptEl.classList.remove('hidden'); pwEl.classList.add('hidden'); }
+        else { ptEl.classList.add('hidden'); pwEl.classList.remove('hidden'); }
+      }
+
+      // Growth sub-tabs
+      document.querySelectorAll('.growth-sub-pill').forEach(btn => {
+        btn.dataset.active = btn.dataset.growthsub === state.growthSub ? 'true' : 'false';
+      });
+      const gsEl = document.getElementById('growth-sub-seven');
+      const ggEl = document.getElementById('growth-sub-guide');
+      if (gsEl && ggEl) {
+        if (state.growthSub === 'seven') { gsEl.classList.remove('hidden'); ggEl.classList.add('hidden'); }
+        else { gsEl.classList.add('hidden'); ggEl.classList.remove('hidden'); }
+      }
+
+      if (window.SubaoPlayAudio) window.SubaoPlayAudio.refreshByAge();
     }
 
     function renderDateAndTips() {
@@ -2268,7 +2530,49 @@
       }
     });
 
+    window.SubaoApp = {
+      getTotalMonths: function () {
+        return getAgeInfo(state.selectedDate).totalMonths;
+      },
+      showToast: showToast,
+      switchMainSection: function (sec) {
+        state.mainSection = sec;
+        saveState();
+        renderHeader();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    };
+
+    document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mainSection = btn.dataset.section;
+        saveState();
+        renderHeader();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    document.querySelectorAll('.play-sub-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.playSub = btn.dataset.playsub;
+        saveState();
+        renderHeader();
+      });
+    });
+
+    document.querySelectorAll('.growth-sub-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.growthSub = btn.dataset.growthsub;
+        saveState();
+        renderHeader();
+      });
+    });
+
     renderAll();
+  </script>
+  <script src="./play_audio.js"></script>
+  <script>
+    if (window.SubaoPlayAudio) window.SubaoPlayAudio.init();
   </script>
 </body>
 </html>
