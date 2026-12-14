@@ -388,14 +388,45 @@
     });
   }
 
-  // ===== 6. 纯本地 Web Audio API 引擎（6种白噪音 + 8首儿歌） =====
+  // ===== 6. 纯本地 Web Audio API 引擎（iOS 静音键兼容 + 6种白噪音 + 8首儿歌） =====
   let audioCtx = null;
+  let iosSilentAudio = null;
+
+  function unlockIOSPlaybackChannel() {
+    // 1) iOS 17+ 官方音频会话 API：强制走媒体播放通道（绕过机身静音键）
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+        navigator.audioSession.type = "playback";
+      }
+    } catch (e) {}
+
+    // 2) iOS 14-16 经典兼容：播放极短无声 WAV，把系统音频通道切到媒体播放模式
+    try {
+      if (!iosSilentAudio) {
+        iosSilentAudio = document.createElement("audio");
+        iosSilentAudio.setAttribute("playsinline", "");
+        iosSilentAudio.setAttribute("webkit-playsinline", "");
+        iosSilentAudio.loop = true;
+        iosSilentAudio.volume = 0.01;
+        // 极小 44 字节有效静音 WAV
+        iosSilentAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+      }
+      if (iosSilentAudio.paused) {
+        const p = iosSilentAudio.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+    } catch (e) {}
+  }
+
   function ensureAudioCtx() {
+    unlockIOSPlaybackChannel();
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AC();
     }
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+      try { audioCtx.resume(); } catch (e) {}
+    }
     try {
       const b = audioCtx.createBuffer(1, 1, 22050);
       const src = audioCtx.createBufferSource();
@@ -615,26 +646,40 @@
 
   function playNote(freq, durSec, tone) {
     if (!freq || !audioCtx) return;
-    const now = audioCtx.currentTime;
+    if (audioCtx.state !== "running") {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+    const now = audioCtx.currentTime + 0.01;
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     if (tone === "musicbox") {
       osc.type = "sine";
+      // 加一点高八度泛音，手机小扬声器听起来更清脆响亮
+      const osc2 = audioCtx.createOscillator();
+      const g2 = audioCtx.createGain();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      g2.gain.setValueAtTime(0.001, now);
+      g2.gain.linearRampToValueAtTime(0.18, now + 0.012);
+      g2.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.22, durSec * 0.9));
+      osc2.connect(g2); g2.connect(audioCtx.destination);
+      osc2.start(now); osc2.stop(now + durSec + 0.08);
+
       g.gain.setValueAtTime(0.001, now);
-      g.gain.exponentialRampToValueAtTime(0.26, now + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.25, durSec * 1.15));
+      g.gain.linearRampToValueAtTime(0.52, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.28, durSec * 1.15));
     } else if (tone === "marimba") {
       osc.type = "triangle";
       g.gain.setValueAtTime(0.001, now);
-      g.gain.exponentialRampToValueAtTime(0.32, now + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0008, now + Math.min(0.45, durSec * 0.95));
+      g.gain.linearRampToValueAtTime(0.58, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + Math.min(0.48, durSec * 0.95));
     } else {
       osc.type = "triangle";
       const filt = audioCtx.createBiquadFilter();
-      filt.type = "lowpass"; filt.frequency.value = 1200;
+      filt.type = "lowpass"; filt.frequency.value = 1800;
       osc.connect(filt); filt.connect(g); g.connect(audioCtx.destination);
       g.gain.setValueAtTime(0.001, now);
-      g.gain.exponentialRampToValueAtTime(0.28, now + 0.025);
+      g.gain.linearRampToValueAtTime(0.55, now + 0.02);
       g.gain.exponentialRampToValueAtTime(0.001, now + durSec * 1.1);
       osc.frequency.setValueAtTime(freq, now);
       osc.start(now); osc.stop(now + durSec * 1.15);
@@ -642,7 +687,7 @@
     }
     osc.frequency.setValueAtTime(freq, now);
     osc.connect(g); g.connect(audioCtx.destination);
-    osc.start(now); osc.stop(now + durSec * 1.2 + 0.05);
+    osc.start(now); osc.stop(now + durSec * 1.2 + 0.06);
   }
 
   function renderSongList() {
@@ -693,14 +738,8 @@
     updateMiniPlayer();
   }
 
-  function playSong() {
-    ensureAudioCtx();
-    stopSong();
-    songPlaying = true;
-    const btn = document.getElementById("songPlayBtn");
-    if (btn) btn.textContent = "■ 停止";
-    renderSongList();
-    updateMiniPlayer();
+  function scheduleSongSequence() {
+    if (!songPlaying) return;
     const s = SONGS[curSongIdx];
     const beatMs = (60000 / s.bpm) / songSpeed;
     let offset = 0;
@@ -726,8 +765,23 @@
       });
       offset += beatMs * 0.45;
     });
-    const tEnd = setTimeout(() => { if (songPlaying) playSong(); }, offset + 600);
+    const tEnd = setTimeout(() => { if (songPlaying) scheduleSongSequence(); }, offset + 600);
     songTimers.push(tEnd);
+  }
+
+  function playSong() {
+    const ctx = ensureAudioCtx();
+    stopSong();
+    songPlaying = true;
+    const btn = document.getElementById("songPlayBtn");
+    if (btn) btn.textContent = "■ 停止";
+    renderSongList();
+    updateMiniPlayer();
+    if (ctx && ctx.state !== "running" && typeof ctx.resume === "function") {
+      ctx.resume().then(() => scheduleSongSequence()).catch(() => scheduleSongSequence());
+    } else {
+      scheduleSongSequence();
+    }
   }
 
   function setAudioSubTab(tab) {
